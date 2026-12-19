@@ -27,12 +27,9 @@ Memperbarui website:
 
 Domain sendiri (opsional): Project > Settings > Domains, lalu ikuti petunjuk DNS.
 
-Setelah alamat final diketahui (contoh: https://investkuy.vercel.app):
-  Ganti baris og:image di index.html dari
-    <meta property="og:image" content="og.png">
-  menjadi alamat lengkap, misalnya
-    <meta property="og:image" content="https://investkuy.vercel.app/og.png">
-  supaya gambar pratinjau muncul di WhatsApp dan media sosial.
+Alamat aktif: https://investkuywebsite.vercel.app
+  og:image, og:url, dan canonical sudah memakai alamat ini.
+  Jika nanti pakai domain sendiri, ganti semua "https://investkuywebsite.vercel.app" di index.html dan alat/index.html.
 
 Catatan:
   - Huruf memakai Google Fonts dan pembuat PDF memakai jsPDF dari cdnjs, jadi website butuh internet.
