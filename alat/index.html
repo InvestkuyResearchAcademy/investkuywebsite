@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finkuy Check: Kalkulator keuangan InvestKuy</title>
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f9ff,#07142b);--soft:light-dark(#e3efff,#0c1f40);--ink:light-dark(#0a1a33,#eef5ff);--mute:light-dark(#4a5a72,#a2b4cd);
+--panel:light-dark(#ffffff,#0f2448);--line:light-dark(#cfe0f7,#1f3a66);--blue:#1155d4;--blue2:light-dark(#0d47b3,#6aa3ff);--deep:light-dark(#1b4d92,#0a2a63);
+--sun:#f2b630;--ok:light-dark(#0f7a4a,#4cd18f);--warn:light-dark(#b25d00,#ffb35c);--bad:light-dark(#c0262d,#ff7a7f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,4.6vw,48px)}
+h2{font-size:clamp(24px,2.8vw,32px)}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 1em;max-width:66ch}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{background:var(--deep);color:#f2f7ff}
+header nav{display:flex;align-items:center;gap:16px;min-height:68px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.lm{display:block;height:30px;aspect-ratio:321/96;background:#f2f7ff;-webkit-mask:url(../logo.png) center/contain no-repeat;mask:url(../logo.png) center/contain no-repeat}
+header .r{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+header .r a{font-weight:700;text-decoration:none;font-size:15px;border:2px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 16px}
+.intro{background:var(--deep);color:#f2f7ff;padding-top:12px}
+.intro p{color:#cfdcf2;font-size:18px}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:0 18px;max-width:520px;margin-top:18px}
+.search svg{width:20px;height:20px;stroke:#4a5a72;fill:none;stroke-width:2;flex:none}
+.search input{flex:1;border:0;min-height:52px;font:16px "Plus Jakarta Sans",sans-serif;color:#0a1a33;background:transparent;outline:0}
+.check{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--blue);color:#fff;border-radius:24px;padding:clamp(20px,3vw,32px);margin-bottom:36px}
+.check p{color:#dbe8ff;margin:0}
+.check a{background:var(--sun);color:#0a1a33;font-weight:800;text-decoration:none;border-radius:999px;padding:14px 24px;white-space:nowrap}
+@media(max-width:640px){.check{grid-template-columns:1fr}.check a{justify-self:start}}
+.cat{margin-bottom:36px}
+.cat h2{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cat h2 span{font-size:14px;font-weight:700;color:var(--blue2);background:var(--soft);border-radius:999px;padding:4px 12px}
+.cat>p{color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.cd{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-decoration:none}
+.cd:hover{border-color:var(--blue);transform:translateY(-2px)}
+.cd p{color:var(--mute);font-size:14px;margin:0}
+.cd h3{margin-bottom:4px}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.ico svg{width:22px;height:22px;stroke:var(--blue2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.empty{color:var(--mute);display:none}
+#view{display:none}
+body.tool #hub{display:none}body.tool #view{display:block}body.tool .intro .search{display:none}
+.back{display:inline-flex;align-items:center;gap:10px;font-family:inherit;font-weight:700;font-size:17px;line-height:1.2;text-decoration:none;color:var(--blue2);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;min-height:50px;padding:12px 22px 12px 16px;margin-bottom:14px;transition:background .2s,color .2s,border-color .2s}
+.back svg{width:22px;height:22px;flex:none}
+.back:hover,.back:focus-visible{background:var(--blue);border-color:var(--blue);color:#fff}
+.crumb{color:var(--blue2);font-weight:700;font-size:14px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px)}
+.f{margin-bottom:16px}.f:last-child{margin-bottom:0}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.in{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding-inline:14px}
+.in:focus-within{border-color:var(--blue)}
+.in span{color:var(--mute);font-size:15px;white-space:nowrap}
+.in input,.in select{flex:1;border:0;background:transparent;color:var(--ink);font:16px "Plus Jakarta Sans",system-ui,sans-serif;min-height:48px;padding:0 8px;width:100%;outline:0}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.kpi div{background:var(--soft);border-radius:16px;padding:14px 16px}
+.kpi small{display:block;color:var(--mute);font-size:14px}
+.kpi strong{display:block;font-size:clamp(20px,2.4vw,26px);line-height:1.2;overflow-wrap:anywhere}
+.kpi .hl{background:var(--blue);color:#fff}.kpi .hl small{color:#dbe8ff}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.row .t{height:24px;background:var(--soft);border-radius:7px;overflow:hidden;display:flex}
+.row .t i{display:block;height:100%}
+.row .v{font-weight:700;white-space:nowrap;text-align:right}
+@media(max-width:480px){.row{grid-template-columns:1fr auto}.row .t{grid-column:1/-1;grid-row:2}}
+.chk{display:grid;gap:10px;margin-top:14px}
+.chk div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.dot{width:14px;height:14px;border-radius:50%}
+.chk small{display:block;color:var(--mute)}
+.chk b.s{white-space:nowrap}
+.verdict{border-radius:16px;padding:16px 18px;margin-bottom:18px;font-weight:500}
+.verdict b{display:block;font-size:20px;margin-bottom:2px}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--soft);color:var(--blue2);font-weight:700;font-size:14px;border-radius:999px;padding:7px 14px}
+.ol{color:var(--blue2);margin-right:2px}
+.lc{margin:6px 0 4px}.lc svg{display:block;width:100%;height:auto}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:12px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.q{border:0;padding:0;margin:0 0 18px}
+.q legend{font-weight:700;margin-bottom:8px;padding:0}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;font-size:15px}
+.opts input{width:18px;height:18px;accent-color:var(--blue);flex:none}
+.opts label:has(input:checked){border-color:var(--blue);background:var(--soft)}
+.nmf{max-width:420px;margin-top:6px}
+.nmf label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.nmf .in{background:var(--panel)}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.dl button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.dl button:disabled{opacity:.6;cursor:wait}
+.dl svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#dlMsg{font-size:14px;color:var(--mute)}
+.more{margin-top:28px}
+.more h3{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{text-decoration:none;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;font-weight:500;background:var(--panel)}
+.chips a:hover{border-color:var(--blue)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--deep);color:#f2f7ff;border-radius:20px;padding:18px 22px;margin-top:28px}
+.cta p{margin:0;font-weight:500}
+.cta a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--sun);color:#0a1a33;font-weight:800;text-decoration:none}
+footer{background:light-dark(#0a2a63,#050f22);color:#b9cbe6;font-size:14px;text-align:center}
+footer p{margin:0 auto}
+footer a{color:#f2f7ff}
+</style>
+</head>
+<body>
+<header><nav><a href="../index.html" aria-label="Kembali ke beranda InvestKuy"><span class="lm" role="img" aria-label="InvestKuy"></span></a><div class="r"><a href="../index.html">Beranda</a><a href="https://wa.me/6289519112002">Tanya admin</a></div></nav></header>
+
+<section class="band intro">
+  <div class="wrap">
+    <h1>Kalkulator keuangan</h1>
+    <p>Hitung dana darurat, tujuan keuangan, investasi, sampai cicilan kredit. Semua perhitungan berjalan di browsermu dan tidak dikirim ke mana pun.</p>
+    <label class="search" for="q"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Cari kalkulator, misalnya KPR atau haji" autocomplete="off"></label>
+  </div>
+</section>
+
+<main class="band" style="padding-top:clamp(20px,3vw,36px)">
+<div class="wrap">
+  <div id="hub">
+    <div class="check">
+      <div><h2 style="margin-bottom:.25em">Cek kesehatan keuangan <span style="font-weight:500;font-size:.6em;color:#dbe8ff">(financial check-up)</span></h2><p>Mulai dari sini. Nilai kesehatan keuanganmu dari empat rasio dasar dalam dua menit.</p></div>
+      <a href="#kesehatan">Coba sekarang</a>
+    </div>
+    <div id="cats"></div>
+    <p class="empty" id="empty">Kalkulator tidak ditemukan. Coba kata lain.</p>
+  </div>
+
+  <div id="view">
+    <a class="back" href="#semua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Semua kalkulator</a>
+    <div class="crumb" id="vCat"></div>
+    <h2 id="vName"></h2>
+    <p id="vDesc" style="color:var(--mute)"></p>
+    <div class="nmf"><label for="nmCalc">Nama kamu</label><div class="in"><input id="nmCalc" type="text" autocomplete="name" placeholder="Nama akan tercantum di PDF hasil" maxlength="60"></div></div>
+    <div id="tools"></div>
+    <div class="dl"><button type="button" id="dlBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Unduh hasil (PDF)</button><span id="dlMsg" role="status"></span></div>
+    <div class="more"><h3>Kalkulator lain di kategori ini</h3><div class="chips" id="vMore"></div></div>
+  </div>
+
+  <div class="cta"><p>Ingin hasil hitunganmu dibahas bersama InvestKuy?</p><a href="https://wa.me/6289519112002?text=Halo%2C%20saya%20ingin%20konsultasi%20hasil%20kalkulator%20InvestKuy">Konsultasi via WhatsApp</a></div>
+  <p class="note">Semua hasil adalah perkiraan untuk edukasi, bukan jaminan hasil atau nasihat keuangan pribadi. Angka awal di setiap isian hanya contoh; ganti dengan kondisimu sendiri.</p>
+</div>
+</main>
+
+<footer class="band"><p>© 2026 InvestKuy · Daerah Istimewa Yogyakarta</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const rp = x => !isFinite(x) ? '-' : (x < 0 ? '-Rp' : 'Rp') + Math.round(Math.abs(x)).toLocaleString('id-ID');
+  const sh = x => { if (!isFinite(x)) return '-'; const a = Math.abs(x), s = x < 0 ? '-' : ''; return a >= 1e12 ? s+'Rp'+(a/1e12).toLocaleString('id-ID',{maximumFractionDigits:2})+' T' : a >= 1e9 ? s+'Rp'+(a/1e9).toLocaleString('id-ID',{maximumFractionDigits:2})+' M' : a >= 1e6 ? s+'Rp'+(a/1e6).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt' : rp(x); };
+  const pct = x => isFinite(x) ? (Math.round(x * 100) / 100).toLocaleString('id-ID') + '%' : '-';
+  const C = { ok:'var(--ok)', warn:'var(--warn)', bad:'var(--bad)' };
+  const kpi = a => `<div class="kpi">${a.map(([l,v,h]) => `<div${h?' class="hl"':''}><small>${l}</small><strong>${v}</strong></div>`).join('')}</div>`;
+  const bars = (rows, max) => { max = max || Math.max(1, ...rows.map(r => r.p.reduce((a,[w]) => a + Math.max(0, w || 0), 0))); return `<div class="rows">${rows.map(r => `<div class="row"><span>${r.l}</span><div class="t">${r.p.map(([w,c]) => `<i style="width:${Math.max(0, w || 0)/max*100}%;background:${c}"></i>`).join('')}</div><span class="v">${r.v}</span></div>`).join('')}</div>`; };
+  const key = a => `<div class="key">${a.map(([l,c]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`;
+  const note = t => `<p class="note">${t}</p>`;
+  const chk = items => `<div class="chk">${items.map(i => `<div><span class="dot" style="background:${C[i.c]}"></span><span><b>${i.t}</b><small>${i.d}</small></span><b class="s" style="color:${C[i.c]}">${i.s}</b></div>`).join('')}</div>`;
+  const D = 'var(--deep)', B = 'var(--blue)', S = 'var(--sun)', M = 'var(--mute)';
+  const lineChart = (pts, series) => {
+    const W = 560, H = 260, L = 64, R = 14, T = 16, Bt = 34, n = pts.length - 1 || 1;
+    const max = Math.max(1, ...pts.flatMap(p => series.map(([k]) => p[k])));
+    const X = i => L + (W - L - R) * i / n, Yv = v => T + (H - T - Bt) * (1 - v / max);
+    const path = k => pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Yv(p[k]).toFixed(1)).join(' ');
+    const grid = [0, .25, .5, .75, 1].map(f => `<line x1="${L}" x2="${W-R}" y1="${Yv(max*f)}" y2="${Yv(max*f)}" stroke="var(--line)"/><text x="${L-8}" y="${Yv(max*f)+4}" text-anchor="end">${sh(max*f).replace('Rp','')}</text>`).join('');
+    const step = Math.ceil(pts.length / 8), xl = pts.map((p, i) => (i % step === 0 || i === n) ? `<text x="${X(i)}" y="${H-12}" text-anchor="middle">${p.t}</text>` : '').join('');
+    const [k1, c1] = series[series.length-1];
+    return `<figure class="lc"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik garis ${series.map(s => s[2]).join(' dan ')} per tahun">
+      <g font-size="11" fill="var(--mute)">${grid}${xl}<text x="${W-R}" y="${H-1}" text-anchor="end">tahun</text></g>
+      <path d="${path(k1)} L${X(n)} ${Yv(0)} L${X(0)} ${Yv(0)}Z" fill="${c1}" opacity=".12"/>
+      ${series.map(([k, c]) => `<path d="${path(k)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"${k===k1?'':' stroke-dasharray="7 6"'}/>`).join('')}
+      ${series.map(([k, c]) => `<circle cx="${X(n)}" cy="${Yv(pts[n][k])}" r="5" fill="${c}" stroke="var(--panel)" stroke-width="2"/>`).join('')}
+    </svg></figure>` + key(series.map(([, c, l]) => [l, c]));
+  };
+  const mr = r => (1 + r) ** (1/12) - 1;
+  const fv = (pv, r, y) => pv * (1 + r) ** y;
+  const pmtSave = (gap, r, months) => gap <= 0 ? 0 : months <= 0 ? gap : (r ? gap * mr(r) / ((1 + mr(r)) ** months - 1) : gap / months);
+  const annuity = (L, r, n) => r ? L * r / (1 - (1 + r) ** -n) : L / n;
+
+  function goal(cost, y, inf, have, ret, extra) {
+    y = Math.max(0, Math.round(y));
+    const need = fv(cost, inf, y), haveF = fv(have, ret, y), gap = Math.max(0, need - haveF), pm = pmtSave(gap, ret, y * 12);
+    return kpi([['Biaya saat dibutuhkan', sh(need)], ['Dana yang ada nanti', sh(haveF)], ['Setoran per bulan', y ? rp(pm) : '-', 1]]) +
+      bars([{ l:'Biaya nanti', p:[[need,D]], v:sh(need) }, { l:'Dana yang ada', p:[[haveF,B]], v:sh(haveF) }, { l:'Kekurangan', p:[[gap,S]], v:sh(gap) }]) +
+      note(`${y} tahun lagi. Biaya naik ${pct(inf*100)} per tahun dan dana diasumsikan tumbuh ${pct(ret*100)} per tahun. ${gap ? `Total setoran selama ${y} tahun sekitar ${sh(pm*y*12)}.` : 'Dana yang ada sudah cukup menurut asumsi ini.'}${extra||''}`);
+  }
+
+  const R = (id,l,v,h) => ({id,l,u:'rp',v,h});
+  const P = (id,l,v,h) => ({id,l,u:'%',v,h,step:0.25});
+  const Y = (id,l,v,h) => ({id,l,u:'tahun',v,h,step:1});
+  const Mo = (id,l,v,h) => ({id,l,u:'bulan',v,h,step:1});
+  const N = (id,l,v,h,u) => ({id,l,u:u||'',v,h,step:1});
+  const Sel = (id,l,o,v) => ({id,l,sel:o,v});
+
+  const CAT = {
+    aman:['Keamanan keuangan','Fondasi sebelum berinvestasi: arus kas, dana darurat, proteksi, dan profil risiko.'],
+    tujuan:['Tujuan keuangan','Hitung berapa yang perlu disisihkan tiap bulan untuk setiap tujuan hidup.'],
+    inv:['Investasi','Kalkulator untuk memahami imbal hasil dan produk investasi.'],
+    kredit:['Kredit dan cicilan','Bandingkan skema bunga dan simulasikan KPR maupun kredit kendaraan.']
+  };
+  const IC = {
+    pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>', shield:'<path d="M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6z"/>',
+    heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', wallet:'<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/>',
+    doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>', scale:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6h6zM19 8l-3 6h6z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>', ring:'<circle cx="9" cy="14" r="6"/><circle cx="15" cy="14" r="6"/>',
+    moon:'<path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/>', home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+    car:'<path d="M5 16l1.5-5h11L19 16"/><rect x="3" y="16" width="18" height="4" rx="1"/>',
+    cap:'<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/>', chart:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+    target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>', coin:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8"/>',
+    up:'<path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/>', percent:'<path d="M5 19L19 5"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>',
+    card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>', cmp:'<path d="M6 20V10M12 20V4M18 20v-7"/>'
+  };
+
+  const T = [
+  { id:'kesehatan', cat:'aman', ic:'pulse', n:'Cek kesehatan keuangan', d:'Skor kesehatan keuangan dari rasio dana darurat, cicilan, tabungan, dan arus kas.',
+    f:[R('kIn','Pemasukan bersih per bulan',8000000), R('kOut','Pengeluaran rutin per bulan',5000000,'Tanpa cicilan dan tabungan.'), R('kDebt','Total cicilan utang per bulan',1500000), R('kSave','Tabungan dan investasi per bulan',800000), R('kEm','Dana darurat yang sudah ada',10000000), Sel('kSt','Status',[['3','Lajang (3 bulan)'],['6','Menikah (6 bulan)'],['9','Menikah, 1 anak (9 bulan)'],['12','Menikah, 2 anak atau lebih (12 bulan)']],'6')],
+    c:v => {
+      const base = v.kOut + v.kDebt, months = base ? v.kEm / base : 0, need = +v.kSt, dr = v.kIn ? v.kDebt / v.kIn * 100 : 0, sr = v.kIn ? v.kSave / v.kIn * 100 : 0, left = v.kIn - v.kOut - v.kDebt - v.kSave;
+      const it = [
+        { t:'Dana darurat', d:`Ideal minimal ${need} kali pengeluaran bulanan`, s: months.toLocaleString('id-ID',{maximumFractionDigits:1})+' bulan', c: months >= need ? 'ok' : months >= need/2 ? 'warn' : 'bad' },
+        { t:'Rasio cicilan', d:'Sehat bila 30% atau kurang dari pemasukan', s: pct(dr), c: dr <= 30 ? 'ok' : dr <= 40 ? 'warn' : 'bad' },
+        { t:'Rasio tabungan', d:'Sehat bila 10% atau lebih dari pemasukan', s: pct(sr), c: sr >= 10 ? 'ok' : sr >= 5 ? 'warn' : 'bad' },
+        { t:'Arus kas', d:'Sisa uang setelah semua pos', s: sh(left), c: left >= 0 ? 'ok' : 'bad' }];
+      const sc = it.reduce((a,i) => a + (i.c === 'ok' ? 25 : i.c === 'warn' ? 12 : 0), 0);
+      const vd = sc >= 88 ? ['Sehat','Pertahankan, lalu fokus menambah investasi untuk tujuan jangka panjang.','ok'] : sc >= 50 ? ['Cukup sehat','Ada pos yang perlu dibenahi. Mulai dari indikator kuning atau merah.','warn'] : ['Perlu perhatian','Prioritaskan arus kas, cicilan, dan dana darurat sebelum menambah investasi.','bad'];
+      const gap = Math.max(0, need * base - v.kEm);
+      return `<div class="verdict" style="background:color-mix(in srgb,${C[vd[2]]} 14%,transparent)"><b style="color:${C[vd[2]]}">${vd[0]} · skor ${sc}/100</b>${vd[1]}</div>` + chk(it) + (gap ? note(`Untuk dana darurat minimal ${need} bulan, kamu perlu menambah ${rp(gap)}.`) : '');
+    } },
+  { id:'darurat', cat:'aman', ic:'shield', n:'Dana darurat', d:'Berapa dana darurat ideal dan berapa yang perlu ditabung tiap bulan.',
+    f:[R('ddOut','Pengeluaran wajib per bulan',5000000,'Termasuk cicilan.'), Sel('ddSt','Status',[['3','Lajang (3 bulan)'],['6','Menikah (6 bulan)'],['9','Menikah, 1 anak (9 bulan)'],['12','Menikah, 2 anak atau lebih (12 bulan)']],'6'), R('ddHave','Dana darurat yang sudah ada',5000000), Mo('ddT','Target terkumpul dalam',12)],
+    c:v => { const t = v.ddOut * +v.ddSt, gap = Math.max(0, t - v.ddHave), pm = v.ddT ? gap / v.ddT : gap;
+      return kpi([['Dana darurat ideal', sh(t)], ['Kekurangan', sh(gap)], ['Tabung per bulan', rp(pm), 1]]) + bars([{ l:'Sudah terkumpul', p:[[Math.min(v.ddHave,t),B]], v: pct(t ? Math.min(100, v.ddHave/t*100) : 0) }], t || 1) +
+        note('Simpan dana darurat di tempat yang mudah dicairkan dan nilainya stabil, seperti tabungan terpisah, deposito, atau reksa dana pasar uang.'); } },
+  { id:'asuransi', cat:'aman', ic:'heart', n:'Asuransi jiwa', d:'Perkiraan uang pertanggungan agar keluarga tetap aman bila pencari nafkah tiada.',
+    f:[R('ajOut','Biaya hidup keluarga per bulan',6000000), Y('ajY','Lama keluarga perlu ditanggung',10), R('ajDebt','Sisa utang yang harus dilunasi',150000000), R('ajEdu','Dana pendidikan anak yang dibutuhkan',100000000), R('ajAsset','Aset likuid yang bisa dipakai',50000000), R('ajHave','Uang pertanggungan yang sudah dimiliki',100000000)],
+    c:v => { const liv = v.ajOut*12*v.ajY, need = liv + v.ajDebt + v.ajEdu, gap = Math.max(0, need - v.ajAsset - v.ajHave);
+      return kpi([['Total kebutuhan', sh(need)], ['Sudah tertutup', sh(v.ajAsset + v.ajHave)], ['Kekurangan pertanggungan', sh(gap), 1]]) +
+        bars([{ l:'Biaya hidup', p:[[liv,D]], v:sh(liv) }, { l:'Pelunasan utang', p:[[v.ajDebt,B]], v:sh(v.ajDebt) }, { l:'Pendidikan anak', p:[[v.ajEdu,S]], v:sh(v.ajEdu) }]) +
+        note('Metode kebutuhan sederhana, belum memperhitungkan inflasi dan hasil investasi. Asuransi jiwa berjangka (term life) biasanya memberi pertanggungan besar dengan premi terjangkau.'); } },
+  { id:'anggaran', cat:'aman', ic:'wallet', n:'Anggaran bulanan', d:'Bagi pemasukan ke kebutuhan, keinginan, serta tabungan dan investasi.',
+    f:[R('aIn','Pemasukan bersih per bulan',8000000), P('aN','Porsi kebutuhan pokok',50,'Makan, tempat tinggal, transportasi, tagihan, cicilan.'), P('aW','Porsi keinginan',30,'Hiburan, nongkrong, belanja, liburan.')],
+    c:v => { const a = Math.min(100, v.aN), b = Math.min(100 - a, v.aW), s = 100 - a - b;
+      const rows = [['Kebutuhan pokok',a,D],['Keinginan',b,S],['Tabungan & investasi',s,B]];
+      return kpi(rows.map(([l,p],i) => [l, sh(v.aIn*p/100), i===2])) + bars(rows.map(([l,p,c]) => ({ l, p:[[p,c]], v: pct(p) })), 100) +
+        note(`${s < 10 ? 'Porsi tabungan di bawah 10%. Kurangi porsi keinginan dulu.' : s >= 20 ? 'Porsi tabungan sudah baik.' : 'Naikkan porsi tabungan perlahan sampai 20%.'} Pola awal yang umum dipakai adalah 50/30/20. Porsi tabungan dihitung otomatis dari sisanya.`); } },
+  { id:'kekayaan', cat:'aman', ic:'doc', n:'Laporan keuangan', d:'Neraca sederhana: total aset, total utang, dan kekayaan bersih.',
+    f:[R('lkCash','Kas dan tabungan',20000000), R('lkInv','Investasi',30000000), R('lkProp','Properti',0), R('lkVeh','Kendaraan',80000000), R('lkD1','Sisa KPR',0), R('lkD2','Sisa kredit kendaraan',40000000), R('lkD3','Utang lain dan kartu kredit',5000000)],
+    c:v => { const A = v.lkCash+v.lkInv+v.lkProp+v.lkVeh, L = v.lkD1+v.lkD2+v.lkD3, nw = A - L, dr = A ? L/A*100 : 0, inv = A ? v.lkInv/A*100 : 0;
+      return kpi([['Total aset', sh(A)], ['Total utang', sh(L)], ['Kekayaan bersih', sh(nw), 1]]) +
+        bars([{ l:'Kas', p:[[v.lkCash,B]], v:sh(v.lkCash) }, { l:'Investasi', p:[[v.lkInv,S]], v:sh(v.lkInv) }, { l:'Properti', p:[[v.lkProp,D]], v:sh(v.lkProp) }, { l:'Kendaraan', p:[[v.lkVeh,M]], v:sh(v.lkVeh) }, { l:'Utang', p:[[L,'var(--bad)']], v:sh(L) }]) +
+        chk([{ t:'Rasio utang terhadap aset', d:'Sehat bila 50% atau kurang', s:pct(dr), c: dr <= 50 ? 'ok' : 'bad' }, { t:'Porsi aset investasi', d:'Sebaiknya terus bertambah dari tahun ke tahun', s:pct(inv), c: inv >= 30 ? 'ok' : 'warn' }]); } },
+  { id:'risiko', cat:'aman', ic:'scale', n:'Tes profil risiko', d:'Sepuluh pertanyaan untuk mengenali profil risiko dan instrumen investasi yang umumnya sesuai denganmu.', quiz:1 },
+
+  { id:'pensiun', cat:'tujuan', ic:'sun', n:'Dana pensiun', d:'Target dana pensiun dengan inflasi dan setoran per bulan mulai sekarang.',
+    f:[N('pAge','Usia sekarang',28,'','tahun'), N('pRet','Usia pensiun',55,'','tahun'), N('pLife','Rencana dana cukup sampai usia',80,'','tahun'), R('pExp','Biaya hidup per bulan saat ini',6000000,'Gaya hidup yang ingin dipertahankan, dengan harga hari ini.'), R('pHave','Dana pensiun yang sudah ada',15000000), P('pInf','Inflasi per tahun',4), P('pR1','Imbal hasil sebelum pensiun',8), P('pR2','Imbal hasil saat pensiun',5,'Biasanya lebih rendah karena dana dipindah ke instrumen yang lebih aman.')],
+    c:v => { const ret = Math.max(v.pAge + 1, v.pRet), life = Math.max(ret + 1, v.pLife), y = ret - v.pAge, yr = life - ret, inf = v.pInf/100, r1 = v.pR1/100, r2 = v.pR2/100;
+      const exp = v.pExp * (1 + inf) ** y, real = (1 + r2)/(1 + inf) - 1, m = mr(real), n = yr*12;
+      const need = m ? exp * (1 - (1 + m) ** -n) / m * (1 + m) : exp * n, have = fv(v.pHave, r1, y), gap = Math.max(0, need - have), pm = pmtSave(gap, r1, y*12);
+      return kpi([['Biaya hidup bulanan saat pensiun', sh(exp)], ['Dana dibutuhkan di usia '+ret, sh(need)], ['Setoran per bulan', rp(pm), 1]]) +
+        bars([{ l:'Target dana', p:[[need,D]], v:sh(need) }, { l:'Dana yang ada nanti', p:[[have,B]], v:sh(have) }, { l:'Kekurangan', p:[[gap,S]], v:sh(gap) }]) +
+        note(`${y} tahun menabung, ${yr} tahun masa pensiun. Belum memperhitungkan JHT, BPJS Ketenagakerjaan, atau pensiun dari kantor.`); } },
+  { id:'nikah', cat:'tujuan', ic:'ring', n:'Dana pernikahan', d:'Persiapan biaya lamaran, akad, dan resepsi.',
+    f:[R('wC','Perkiraan biaya pernikahan hari ini',80000000), Y('wY','Rencana menikah dalam',2), R('wH','Dana yang sudah ada',10000000), P('wI','Kenaikan biaya per tahun',5), P('wR','Imbal hasil investasi per tahun',5,'Untuk jangka pendek, pilih instrumen rendah risiko.')],
+    c:v => goal(v.wC, v.wY, v.wI/100, v.wH, v.wR/100) },
+  { id:'haji', cat:'tujuan', ic:'moon', n:'Dana ibadah haji', d:'Persiapan biaya haji atau umrah sesuai rencana keberangkatan.',
+    f:[R('hjC','Biaya per orang hari ini',55000000,'Angka awal hanya contoh. Cek biaya resmi terbaru di Kementerian Agama atau biro perjalanan.'), N('hjP','Jumlah orang',1,'','orang'), Y('hjY','Rencana mendaftar atau berangkat dalam',5), R('hjH','Dana yang sudah ada',5000000), P('hjI','Kenaikan biaya per tahun',5), P('hjR','Imbal hasil investasi per tahun',6,'Pilih instrumen syariah bila diperlukan.')],
+    c:v => goal(v.hjC * Math.max(1, v.hjP), v.hjY, v.hjI/100, v.hjH, v.hjR/100) },
+  { id:'rumah', cat:'tujuan', ic:'home', n:'Dana beli rumah', d:'Siapkan uang muka rumah impian beserta biaya pembeliannya.',
+    f:[R('rhC','Harga rumah hari ini',600000000), P('rhDp','Uang muka',20), P('rhB','Biaya lain (pajak, notaris, provisi)',5,'Persentase dari harga rumah.'), Y('rhY','Rencana beli dalam',5), R('rhH','Dana yang sudah ada',20000000), P('rhI','Kenaikan harga rumah per tahun',5), P('rhR','Imbal hasil investasi per tahun',7)],
+    c:v => goal(v.rhC * (v.rhDp + v.rhB) / 100, v.rhY, v.rhI/100, v.rhH, v.rhR/100, ` Harga rumah nanti sekitar ${sh(fv(v.rhC, v.rhI/100, v.rhY))}.`) },
+  { id:'kendaraan', cat:'tujuan', ic:'car', n:'Dana beli kendaraan', d:'Siapkan uang tunai atau uang muka kendaraan yang diincar.',
+    f:[R('kvC','Harga kendaraan hari ini',250000000), P('kvDp','Porsi yang disiapkan',30,'Isi 100% bila ingin membeli tunai.'), Y('kvY','Rencana beli dalam',3), R('kvH','Dana yang sudah ada',10000000), P('kvI','Kenaikan harga per tahun',3), P('kvR','Imbal hasil investasi per tahun',6)],
+    c:v => goal(v.kvC * v.kvDp / 100, v.kvY, v.kvI/100, v.kvH, v.kvR/100) },
+  { id:'pendidikan', cat:'tujuan', ic:'cap', n:'Dana pendidikan anak', d:'Biaya masuk sekolah atau kuliah anak di masa depan.',
+    f:[N('peA','Usia anak sekarang',3,'','tahun'), N('peS','Usia anak saat masuk',18,'Misalnya 6 untuk SD, 12 untuk SMP, 18 untuk kuliah.','tahun'), R('peC','Biaya masuk dan tahun pertama hari ini',60000000), R('peH','Dana yang sudah ada',5000000), P('peI','Inflasi biaya pendidikan per tahun',10), P('peR','Imbal hasil investasi per tahun',9)],
+    c:v => goal(v.peC, Math.max(0, v.peS - v.peA), v.peI/100, v.peH, v.peR/100) },
+
+  { id:'investasi', cat:'inv', ic:'chart', n:'Ilustrasi investasi bulanan', d:'Pertumbuhan setoran rutin dengan bunga majemuk dari tahun ke tahun.',
+    f:[R('iA','Modal awal',1000000), R('iM','Setoran per bulan',500000), Y('iY','Jangka waktu',10), P('iR','Perkiraan imbal hasil per tahun',7,'Contoh asumsi: deposito 4,5%, obligasi negara 6,5%, reksa dana campuran 7%, saham 10%. Bukan jaminan.')],
+    c:v => { const r = mr(v.iR/100); let x = v.iA, d = v.iA; const rows = [];
+      for (let i = 1; i <= Math.min(600, Math.round(v.iY)*12); i++) { x = x*(1+r) + v.iM; d += v.iM; if (i % 12 === 0) rows.push({ t:i/12, x, d }); }
+      const st = Math.ceil(rows.length/10) || 1, pick = rows.filter((z,i) => (i+1) % st === 0 || i === rows.length-1);
+      return kpi([['Total setoran', sh(d)], ['Hasil investasi', sh(x-d)], ['Nilai akhir', sh(x), 1]]) +
+        '<h3>Grafik setoran vs nilai investasi</h3>' + lineChart([{ t:0, x:v.iA, d:v.iA }, ...rows], [['d',M,'Total setoran'],['x',B,'Nilai investasi (setoran + hasil)']]) +
+        '<h3 style="margin-top:22px">Rincian per tahun</h3>' + bars(pick.map(z => ({ l:'Tahun '+z.t, p:[[z.d,D],[z.x-z.d,S]], v:sh(z.x) }))) + key([['Setoran',D],['Hasil',S]]); } },
+  { id:'target', cat:'inv', ic:'target', n:'Target investasi bulanan', d:'Berapa investasi per bulan agar mencapai nominal target.',
+    f:[R('tgT','Target dana',500000000), Y('tgY','Jangka waktu',10), R('tgA','Modal awal',10000000), P('tgR','Perkiraan imbal hasil per tahun',8)],
+    c:v => { const y = Math.round(v.tgY), r = v.tgR/100, have = fv(v.tgA, r, y), gap = Math.max(0, v.tgT - have), pm = pmtSave(gap, r, y*12), dep = v.tgA + pm*y*12;
+      return kpi([['Investasi per bulan', rp(pm), 1], ['Total setoran', sh(dep)], ['Hasil investasi', sh(Math.max(0, v.tgT - dep))]]) +
+        bars([{ l:'Target', p:[[dep,D],[Math.max(0,v.tgT-dep),S]], v:sh(v.tgT) }]) + key([['Setoranmu',D],['Hasil investasi',S]]); } },
+  { id:'cagr', cat:'inv', ic:'up', n:'CAGR', d:'Rata-rata pertumbuhan majemuk per tahun dari nilai awal ke nilai akhir.',
+    f:[R('cgA','Nilai awal',10000000), R('cgB','Nilai akhir',18000000), Y('cgY','Jangka waktu',5)],
+    c:v => { const g = v.cgA > 0 && v.cgY > 0 ? ((v.cgB / v.cgA) ** (1 / v.cgY) - 1) * 100 : NaN, tot = v.cgA ? (v.cgB / v.cgA - 1) * 100 : NaN;
+      return kpi([['CAGR per tahun', pct(g), 1], ['Total pertumbuhan', pct(tot)], ['Keuntungan', sh(v.cgB - v.cgA)]]) +
+        note('CAGR berguna untuk membandingkan kinerja investasi dengan jangka waktu berbeda. Angka ini tidak menunjukkan naik turunnya nilai di tengah perjalanan.'); } },
+  { id:'obligasi', cat:'inv', ic:'percent', n:'Yield obligasi', d:'Current yield dan perkiraan yield to maturity dari harga pasar obligasi.',
+    f:[R('obF','Nilai nominal',100000000), P('obP','Harga beli (persen dari nominal)',98,'Di bawah 100% berarti diskon, di atas 100% berarti premium.'), P('obC','Kupon per tahun',6.5), Y('obN','Sisa jangka waktu',5)],
+    c:v => { const F = v.obF, Pr = F * v.obP/100, Cp = F * v.obC/100, cy = Pr ? Cp/Pr*100 : NaN, ytm = v.obN ? (Cp + (F - Pr)/v.obN) / ((F + Pr)/2) * 100 : NaN;
+      return kpi([['Harga beli', sh(Pr)], ['Current yield', pct(cy)], ['Perkiraan YTM', pct(ytm), 1]]) +
+        note('YTM dihitung dengan rumus pendekatan dan sebelum pajak. Hasil sebenarnya bisa sedikit berbeda.'); } },
+  { id:'sbn', cat:'inv', ic:'coin', n:'Kupon SBN ritel', d:'Kupon bersih per bulan dari ORI, SR, SBR, atau ST.',
+    f:[R('sbF','Nominal pembelian',10000000), P('sbC','Kupon per tahun',6.5), P('sbT','Pajak kupon',10), Y('sbY','Tenor',3)],
+    c:v => { const g = v.sbF * v.sbC/100, net = g * (1 - v.sbT/100);
+      return kpi([['Kupon bersih per bulan', rp(net/12), 1], ['Kupon bersih per tahun', sh(net)], ['Total kupon sampai jatuh tempo', sh(net*v.sbY)]]) +
+        note('Cek kupon dan tarif pajak terbaru saat masa penawaran. Seri dengan kupon mengambang dapat berubah mengikuti suku bunga acuan.'); } },
+  { id:'inflasi', cat:'inv', ic:'up', n:'Inflasi', d:'Harga barang di masa depan dan turunnya daya beli uang.',
+    f:[R('inC','Harga atau biaya hari ini',1000000), P('inR','Inflasi per tahun',4), Y('inY','Jangka waktu',10)],
+    c:v => { const f = fv(v.inC, v.inR/100, v.inY), buy = v.inC / (1 + v.inR/100) ** v.inY;
+      return kpi([['Harga nanti', sh(f), 1], ['Kenaikan', sh(f - v.inC)], ['Daya beli uang yang sama nanti', sh(buy)]]) +
+        bars([{ l:'Hari ini', p:[[v.inC,B]], v:sh(v.inC) }, { l:'Tahun ke-'+v.inY, p:[[f,S]], v:sh(f) }]) +
+        note('Agar daya beli tidak tergerus, imbal hasil investasi sebaiknya di atas angka inflasi.'); } },
+
+  { id:'flat', cat:'kredit', ic:'card', n:'Simulasi bunga tetap (flat)', d:'Bunga dihitung dari pokok awal, cicilan sama setiap bulan.',
+    f:[R('flL','Jumlah pinjaman',50000000), P('flR','Bunga flat per tahun',6), Mo('flN','Tenor',36)],
+    c:v => { const n = Math.max(1, v.flN), pk = v.flL/n, bg = v.flL*v.flR/100/12;
+      return kpi([['Cicilan per bulan', rp(pk+bg), 1], ['Total bunga', sh(bg*n)], ['Total dibayar', sh(v.flL + bg*n)]]) +
+        bars([{ l:'Pokok', p:[[v.flL,D]], v:sh(v.flL) }, { l:'Bunga', p:[[bg*n,S]], v:sh(bg*n) }]) + note('Skema ini umum dipakai pada kredit kendaraan dan pinjaman multiguna.'); } },
+  { id:'efektif', cat:'kredit', ic:'card', n:'Simulasi bunga efektif', d:'Bunga dihitung dari sisa pokok, cicilan menurun setiap bulan.',
+    f:[R('efL','Jumlah pinjaman',50000000), P('efR','Bunga efektif per tahun',11), Mo('efN','Tenor',36)],
+    c:v => { const n = Math.max(1, v.efN), r = v.efR/100/12, pk = v.efL/n, first = pk + v.efL*r, last = pk + pk*r, tot = v.efL*r*(n+1)/2;
+      return kpi([['Cicilan bulan pertama', rp(first), 1], ['Cicilan bulan terakhir', rp(last)], ['Total bunga', sh(tot)]]) +
+        bars([{ l:'Pokok', p:[[v.efL,D]], v:sh(v.efL) }, { l:'Bunga', p:[[tot,S]], v:sh(tot) }]) + note('Pokok yang dibayar tiap bulan sama, sedangkan bunganya mengecil karena dihitung dari sisa pinjaman.'); } },
+  { id:'anuitas', cat:'kredit', ic:'card', n:'Simulasi bunga anuitas', d:'Cicilan tetap, porsi bunga besar di awal lalu porsi pokok membesar.',
+    f:[R('anL','Jumlah pinjaman',300000000), P('anR','Bunga per tahun',8), Mo('anN','Tenor',180)],
+    c:v => { const n = Math.max(1, v.anN), r = v.anR/100/12, m = annuity(v.anL, r, n), b1 = v.anL*r, bl = m - m/(1+r), tot = m*n - v.anL;
+      return kpi([['Cicilan per bulan', rp(m), 1], ['Total bunga', sh(tot)], ['Total dibayar', sh(m*n)]]) +
+        bars([{ l:'Bulan pertama', p:[[m-b1,D],[b1,S]], v:rp(m) }, { l:'Bulan terakhir', p:[[m-bl,D],[bl,S]], v:rp(m) }], m) + key([['Porsi pokok',D],['Porsi bunga',S]]) +
+        note('Skema anuitas umum dipakai pada KPR.'); } },
+  { id:'banding', cat:'kredit', ic:'cmp', n:'Perbandingan bunga kredit', d:'Bandingkan total bunga skema flat, efektif, dan anuitas untuk pinjaman yang sama.',
+    f:[R('bdL','Jumlah pinjaman',100000000), P('bdF','Bunga flat per tahun',6), P('bdE','Bunga efektif atau anuitas per tahun',11), Mo('bdN','Tenor',36)],
+    c:v => { const n = Math.max(1, v.bdN), fl = v.bdL*v.bdF/100/12*n, r = v.bdE/100/12, ef = v.bdL*r*(n+1)/2, an = annuity(v.bdL, r, n)*n - v.bdL, best = Math.min(fl, ef, an);
+      return kpi([['Total bunga flat', sh(fl), fl === best], ['Total bunga efektif', sh(ef), ef === best], ['Total bunga anuitas', sh(an), an === best]]) +
+        bars([{ l:'Flat', p:[[fl,S]], v:sh(fl) }, { l:'Efektif', p:[[ef,B]], v:sh(ef) }, { l:'Anuitas', p:[[an,D]], v:sh(an) }]) +
+        note('Kotak biru menandai total bunga paling kecil. Bunga flat terlihat kecil, tetapi setara dengan bunga efektif yang lebih tinggi, jadi selalu bandingkan total bunga yang dibayar.'); } },
+  { id:'kpr', cat:'kredit', ic:'home', n:'Simulasi KPR berdasarkan harga rumah', d:'Uang muka, cicilan anuitas, total bunga, dan penghasilan minimal.',
+    f:[R('hP','Harga rumah',500000000), P('hDp','Uang muka',20), P('hR','Bunga per tahun',8), Y('hT','Tenor',15), R('hInc','Pemasukan bersih per bulan',15000000)],
+    c:v => { const L = v.hP*(1 - v.hDp/100), r = v.hR/100/12, n = Math.max(1, v.hT)*12, m = annuity(L, r, n), tot = m*n, s = v.hInc ? m/v.hInc*100 : 0, c = s <= 30 ? 'ok' : s <= 40 ? 'warn' : 'bad';
+      return kpi([['Uang muka', sh(v.hP*v.hDp/100)], ['Pokok pinjaman', sh(L)], ['Cicilan per bulan', rp(m), 1]]) +
+        bars([{ l:'Pokok', p:[[L,D]], v:sh(L) }, { l:'Total bunga', p:[[tot-L,S]], v:sh(tot-L) }, { l:'Total dibayar', p:[[L,D],[tot-L,S]], v:sh(tot) }]) +
+        chk([{ t:'Porsi cicilan dari pemasukan', d:`Disarankan maksimal 30%. Penghasilan minimal sekitar ${sh(m/0.3)} per bulan.`, s:pct(s), c }]) +
+        note('Bunga dianggap tetap selama tenor. KPR bank biasanya fixed beberapa tahun lalu floating. Belum termasuk provisi, notaris, asuransi, dan pajak.'); } },
+  { id:'kprbudget', cat:'kredit', ic:'home', n:'Simulasi KPR berdasarkan anggaran', d:'Harga rumah maksimal sesuai kemampuan cicilan per bulan.',
+    f:[R('kbInc','Pemasukan bersih per bulan',12000000), P('kbPct','Porsi untuk cicilan',30), P('kbR','Bunga per tahun',8), Y('kbT','Tenor',20), P('kbDp','Uang muka',20)],
+    c:v => { const m = v.kbInc*v.kbPct/100, r = v.kbR/100/12, n = Math.max(1, v.kbT)*12, L = r ? m*(1 - (1 + r) ** -n)/r : m*n, price = v.kbDp < 100 ? L/(1 - v.kbDp/100) : NaN;
+      return kpi([['Cicilan sanggup', rp(m)], ['Pinjaman maksimal', sh(L)], ['Harga rumah maksimal', sh(price), 1]]) +
+        bars([{ l:'Harga rumah', p:[[L,D],[price-L,S]], v:sh(price) }]) + key([['Pinjaman bank',D],['Uang muka '+sh(price-L),S]]); } },
+  { id:'mobil', cat:'kredit', ic:'car', n:'Simulasi kredit mobil', d:'Cicilan kredit kendaraan dengan bunga flat dari perusahaan pembiayaan (leasing).',
+    f:[R('mbP','Harga mobil',250000000), P('mbDp','Uang muka',25), P('mbR','Bunga flat per tahun',5), Y('mbT','Tenor',4), R('mbInc','Pemasukan bersih per bulan',12000000)],
+    c:v => { const L = v.mbP*(1 - v.mbDp/100), n = Math.max(1, v.mbT)*12, bg = L*v.mbR/100*v.mbT, m = (L + bg)/n, s = v.mbInc ? m/v.mbInc*100 : 0, c = s <= 15 ? 'ok' : s <= 25 ? 'warn' : 'bad';
+      return kpi([['Uang muka', sh(v.mbP*v.mbDp/100)], ['Total bunga', sh(bg)], ['Cicilan per bulan', rp(m), 1]]) +
+        chk([{ t:'Porsi cicilan kendaraan dari pemasukan', d:'Disarankan tidak lebih dari 15% agar tidak membebani tujuan lain.', s:pct(s), c }]) +
+        note('Belum termasuk asuransi kendaraan dan biaya administrasi yang biasanya dibayar di awal.'); } }
+  ];
+
+  $('cats').innerHTML = Object.entries(CAT).map(([k,[n,d]]) => {
+    const list = T.filter(t => t.cat === k);
+    return `<section class="cat"><h2>${n} <span>${list.length} kalkulator</span></h2><p>${d}</p><div class="cards">${list.map(t =>
+      `<a class="cd" href="#${t.id}" data-s="${(t.n+' '+t.d).toLowerCase()}"><div class="ico"><svg viewBox="0 0 24 24">${IC[t.ic]}</svg></div><div><h3>${t.n}</h3><p>${t.d}</p></div></a>`).join('')}</div></section>`;
+  }).join('');
+  $('q').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase(); let any = 0;
+    document.querySelectorAll('.cat').forEach(sec => { let c = 0; sec.querySelectorAll('.cd').forEach(a => { const on = !q || a.dataset.s.includes(q); a.style.display = on ? '' : 'none'; c += on; }); sec.style.display = c ? '' : 'none'; any += c; });
+    $('empty').style.display = any ? 'none' : 'block';
+  });
+
+  const field = x => {
+    if (x.sel) return `<div class="f"><label for="${x.id}">${x.l}</label><div class="in"><select id="${x.id}">${x.sel.map(([v,l]) => `<option value="${v}"${v===x.v?' selected':''}>${l}</option>`).join('')}</select></div></div>`;
+    const pre = x.u === 'rp' ? 'Rp' : '', post = x.u === 'rp' ? '' : x.u, step = x.u === 'rp' ? (x.v >= 1e8 ? 1000000 : x.v >= 1e6 ? 100000 : 10000) : (x.step || 1);
+    return `<div class="f"><label for="${x.id}">${x.l}</label><div class="in">${pre?`<span>${pre}</span>`:''}<input id="${x.id}" type="number" min="0" step="${step}" value="${x.v}" inputmode="decimal">${post?`<span>${post}</span>`:''}</div>${x.h?`<div class="hint">${x.h}</div>`:''}</div>`;
+  };
+  const Q = [
+    ['Apa tujuan utama Anda berinvestasi?', ['Menjaga nilai uang agar tidak berkurang','Memperoleh pendapatan rutin yang stabil','Menumbuhkan aset secara seimbang','Menumbuhkan aset semaksimal mungkin']],
+    ['Kapan dana investasi ini akan digunakan?', ['Kurang dari 1 tahun','1–3 tahun','Lebih dari 3 sampai 5 tahun','Lebih dari 5 tahun']],
+    ['Berapa dana darurat yang Anda miliki?', ['Belum ada','Kurang dari 3 bulan pengeluaran','3–6 bulan pengeluaran','Lebih dari 6 bulan pengeluaran']],
+    ['Bagaimana kestabilan penghasilan Anda?', ['Belum berpenghasilan atau sangat tidak menentu','Berubah-ubah, tetapi biasanya cukup','Stabil','Sangat stabil atau berasal dari beberapa sumber']],
+    ['Berapa porsi penghasilan bulanan untuk membayar utang atau cicilan?', ['Lebih dari 40%','Lebih dari 20% sampai 40%','1–20%','Tidak ada cicilan']],
+    ['Berapa porsi total tabungan dan aset lancar yang akan Anda investasikan?', ['Lebih dari 75%','Lebih dari 50% sampai 75%','25–50%','Kurang dari 25%']],
+    ['Sejauh mana pemahaman Anda tentang produk investasi?', ['Belum paham','Paham produk dasar, seperti deposito dan emas','Paham reksa dana, obligasi, atau sukuk','Paham saham beserta analisis dan risikonya']],
+    ['Bagaimana pengalaman investasi Anda?', ['Belum pernah','Kurang dari 1 tahun','1–3 tahun','Lebih dari 3 tahun dan pernah mengalami penurunan pasar']],
+    ['Jika nilai investasi Anda turun 20% dalam sebulan, apa yang Anda lakukan?', ['Menjual semuanya','Menjual sebagian','Menahan dan menunggu pemulihan','Menambah investasi setelah mengevaluasi penyebabnya']],
+    ['Pilihan mana yang paling nyaman bagi Anda dalam setahun?', ['Potensi untung 4%, hampir tanpa risiko rugi','Potensi untung 8%, risiko rugi 5%','Potensi untung 15%, risiko rugi 15%','Potensi untung 30%, risiko rugi 30%']]
+  ];
+  const PR = [
+    ['Konservatif','10–19','Mengutamakan keamanan dana dan tidak nyaman dengan kerugian.',['Deposito','Reksa dana pasar uang','SBN/sukuk ritel']],
+    ['Moderat','20–30','Menerima fluktuasi terbatas demi hasil lebih tinggi.',['Obligasi/sukuk','Reksa dana pendapatan tetap','Reksa dana campuran']],
+    ['Agresif','31–40','Siap menghadapi fluktuasi besar untuk pertumbuhan jangka panjang.',['Saham','Reksa dana saham','ETF saham']]
+  ];
+  $('tools').innerHTML = T.map(t => `<section id="tl-${t.id}" hidden><div class="grid"><div class="box">${
+    t.quiz ? Q.map(([q,o],i) => `<fieldset class="q"><legend>${i+1}. ${q}</legend><div class="opts">${o.map((x,j) => `<label><input type="radio" name="q${i}" id="q${i}o${j}" value="${j+1}"><b class="ol">${'ABCD'[j]}.</b> ${x}</label>`).join('')}</div></fieldset>`).join('')
+           : t.f.map(field).join('')}</div><div class="box" id="res-${t.id}"></div></div></section>`).join('');
+
+  T.find(t => t.id === 'risiko').c = () => {
+    const done = Q.filter((_,i) => document.querySelector(`input[name=q${i}]:checked`)).length;
+    if (done < Q.length) return `<p class="note">Jawab semua ${Q.length} pertanyaan untuk melihat profil risikomu. Sudah terjawab ${done} dari ${Q.length}.</p>`;
+    const s = Q.reduce((a,_,i) => a + (+document.querySelector(`input[name=q${i}]:checked`)?.value || 0), 0), k = s <= 19 ? 0 : s <= 30 ? 1 : 2, p = PR[k];
+    return kpi([['Profilmu', p[0], 1], ['Total skor', s + ' dari 40']]) + `<p>${p[2]}</p><h3>Instrumen yang umumnya sesuai</h3><div class="chips">${p[3].map(x => `<span>${x}</span>`).join('')}</div>` +
+      `<h3 style="margin-top:20px">Rentang skor</h3><div class="rows">${PR.map((r,i) => `<div class="row${i===k?' on':''}"><span>${r[0]}</span><div class="t"><i style="width:${(i+1)*33.3}%;background:${i===k?B:'var(--line)'}"></i></div><span class="v">${r[1]}</span></div>`).join('')}</div>` +
+      note('Skor: A = 1, B = 2, C = 3, D = 4. Hasil ini gambaran awal untuk edukasi, bukan rekomendasi membeli produk tertentu.');
+  };
+  const run = t => {
+    const v = {}; (t.f || []).forEach(x => { const e = $(x.id); v[x.id] = x.sel ? e.value : Math.max(0, +e.value || 0); });
+    try { $('res-'+t.id).innerHTML = t.c(v); } catch (e) { $('res-'+t.id).textContent = 'Periksa kembali angka yang diisi.'; }
+  };
+  T.forEach(t => { const el = $('tl-'+t.id); el.addEventListener('input', () => run(t)); el.addEventListener('change', () => run(t)); });
+
+  function route() {
+    const h = location.hash.slice(1), t = T.find(x => x.id === h);
+    document.body.classList.toggle('tool', !!t);
+    T.forEach(x => { $('tl-'+x.id).hidden = x !== t; });
+    if (t) {
+      $('vCat').textContent = CAT[t.cat][0]; $('vName').textContent = t.n; $('vDesc').textContent = t.d;
+      $('vMore').innerHTML = T.filter(x => x.cat === t.cat && x !== t).map(x => `<a href="#${x.id}">${x.n}</a>`).join('');
+      run(t); document.title = t.n + ' · Finkuy Check InvestKuy'; scrollTo(0, 0);
+    } else document.title = 'Finkuy Check: Kalkulator keuangan InvestKuy';
+  }
+  /* ---------- unduh PDF ---------- */
+  const fmtIn = (x, e) => x.sel ? e.options[e.selectedIndex].text : x.u === 'rp' ? rp(+e.value || 0) : x.u === '%' ? pct(+e.value || 0) : `${(+e.value || 0).toLocaleString('id-ID')}${x.u ? ' ' + x.u : ''}`;
+  const txt = el => (el?.textContent || '').trim();
+  const lat = s => String(s).replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014\u2212]/g, '-').replace(/[^\x20-\x7E\xA0-\xFF\n]/g, '');
+  let logoData = null;
+  fetch('../logo.png').then(r => r.blob()).then(b => new Promise(ok => { const f = new FileReader(); f.onload = () => ok(f.result); f.readAsDataURL(b); })).then(d => logoData = d).catch(() => {});
+  function buildPdf(t) {
+    run(t);
+    const { jsPDF } = window.jspdf, doc = new jsPDF({ unit:'pt', format:'a4' }), W = 595, H = 842, X = 44, CW = W - 2*X;
+    let y = 0;
+    const room = h => { if (y + h > H - 70) { doc.addPage(); y = 50; } };
+    const para = (s, size, color, style, gap) => { doc.setFont('helvetica', style || 'normal'); doc.setFontSize(size); doc.setTextColor(...color); const L = doc.splitTextToSize(lat(s), CW); L.forEach(l => { room(size*1.4); doc.text(l, X, y); y += size*1.4; }); y += gap || 0; };
+    const head = s => { y += 10; room(40); doc.setFillColor(17,85,212); doc.rect(X, y-11, 4, 15, 'F'); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(10,26,51); doc.text(lat(s), X+12, y+1); y += 20; };
+    const pair = (l, v, hl) => {
+      doc.setFontSize(11); doc.setFont('helvetica','normal'); const L = doc.splitTextToSize(lat(l), CW*0.54);
+      doc.setFont('helvetica','bold'); const V = doc.splitTextToSize(lat(v), CW*0.42), h = Math.max(L.length, V.length, 1)*15 + 10; room(h);
+      if (hl) { doc.setFillColor(227,239,255); doc.roundedRect(X-6, y-13, CW+12, h, 6, 6, 'F'); }
+      doc.setFont('helvetica','normal'); doc.setTextColor(74,90,114); doc.text(L, X, y);
+      doc.setFont('helvetica','bold'); doc.setTextColor(hl ? 13 : 10, hl ? 71 : 26, hl ? 179 : 51); doc.text(V, X + CW, y, { align:'right' });
+      doc.setDrawColor(220,230,245); doc.line(X, y + h - 12, X + CW, y + h - 12); y += h;
+    };
+    doc.setFillColor(27,77,146); doc.rect(0, 0, W, 96, 'F');
+    if (logoData) doc.addImage(logoData, 'PNG', X, 30, 120, 36); else { doc.setFont('helvetica','bold'); doc.setFontSize(24); doc.setTextColor(255,255,255); doc.text('InvestKuy', X, 58); }
+    const now = new Date(), tgl = now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
+    doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(219,232,255); doc.text('Hasil kalkulator keuangan', W - X, 44, { align:'right' }); doc.text(lat(tgl), W - X, 60, { align:'right' });
+    y = 134; para(t.n, 22, [10,26,51], 'bold', 2); para(CAT[t.cat][0] + ' - ' + t.d, 11, [74,90,114], 'normal', 6);
+    const who = $('nmCalc').value.trim();
+    if (who) { doc.setFillColor(227,239,255); doc.roundedRect(X, y-4, CW, 36, 8, 8, 'F'); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,90,114); doc.text('Disiapkan untuk', X+14, y+17); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(13,71,179); doc.text(lat(who).slice(0,60), X+110, y+18); y += 46; }
+    head('Data yang kamu isi');
+    if (t.quiz) Q.forEach(([q,o],i) => { const c = document.querySelector(`input[name=q${i}]:checked`); pair(`${i+1}. ${q}`, c ? o[c.value-1] : '-'); });
+    else t.f.forEach(x => pair(x.l, fmtIn(x, $(x.id))));
+    head('Hasil');
+    const res = $('res-'+t.id), vd = res.querySelector('.verdict');
+    if (vd) para(txt(vd.querySelector('b')) + '. ' + txt(vd).slice(txt(vd.querySelector('b')).length), 12, [10,26,51], 'bold', 6);
+    res.querySelectorAll('.kpi > div').forEach(d => pair(txt(d.querySelector('small')), txt(d.querySelector('strong')), d.classList.contains('hl')));
+    res.querySelectorAll(':scope > p:not(.note)').forEach(p => para(txt(p), 11, [10,26,51], 'normal', 4));
+    if (t.quiz) { const ch = [...res.querySelectorAll('.chips span')].map(txt).join(', '); if (ch) pair('Instrumen yang umumnya sesuai', ch); }
+    const rows = res.querySelectorAll('.row'); if (rows.length) { head(t.quiz ? 'Rentang skor' : 'Rincian'); rows.forEach(r => pair(txt(r.querySelector('span')), txt(r.querySelector('.v')))); }
+    const ck = res.querySelectorAll('.chk > div'); if (ck.length) { head('Indikator'); ck.forEach(c => pair(txt(c.querySelector('span b')) + ' (' + txt(c.querySelector('small')) + ')', txt(c.querySelector('b.s')))); }
+    const nt = [...res.querySelectorAll('.note')]; if (nt.length) { head('Catatan'); nt.forEach(n => para(txt(n), 10.5, [74,90,114], 'normal', 4)); }
+    y += 8; room(70); doc.setFillColor(27,77,146); doc.roundedRect(X, y, CW, 58, 8, 8, 'F');
+    doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(255,255,255); doc.text('Ingin hasil hitunganmu dibahas bersama InvestKuy?', X+16, y+24);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(219,232,255); doc.text('Chat admin di WhatsApp 0895-1911-2002 (wa.me/6289519112002)', X+16, y+42);
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(120,132,150);
+      doc.text(lat('Hasil ini adalah perkiraan untuk edukasi, bukan jaminan hasil atau nasihat keuangan pribadi.'), X, H - 40);
+      doc.text(lat('InvestKuy - investkuy@gmail.com - @investkuy_id - Daerah Istimewa Yogyakarta'), X, H - 28); doc.text(`${i}/${n}`, W - X, H - 28, { align:'right' }); }
+    const d2 = n2 => String(n2).padStart(2,'0');
+    return { blob: doc.output('blob'), name: `InvestKuy-${t.id}${who ? '-' + lat(who).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40) : ''}-${now.getFullYear()}${d2(now.getMonth()+1)}${d2(now.getDate())}.pdf` };
+  }
+  let cur = null;
+  $('dlBtn').addEventListener('click', async () => {
+    const t = T.find(x => x.id === location.hash.slice(1)), msg = $('dlMsg'), btn = $('dlBtn'); if (!t) return;
+    if (!$('nmCalc').value.trim()) { msg.textContent = 'Isi namamu dulu agar tercantum di PDF.'; $('nmCalc').focus(); return; }
+    if (t.quiz && document.querySelectorAll('.q input:checked').length < Q.length) { msg.textContent = 'Jawab semua pertanyaan dulu sebelum mengunduh PDF.'; return; }
+    if (!window.jspdf) { msg.textContent = 'Pembuat PDF belum termuat. Periksa koneksi lalu coba lagi.'; return; }
+    btn.disabled = true; msg.textContent = 'Menyiapkan PDF...';
+    try {
+      const { blob, name } = buildPdf(t);
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg.textContent = 'PDF sedang diunduh.';
+    } catch (e) { msg.textContent = 'Gagal membuat PDF. Coba lagi.'; }
+    btn.disabled = false;
+  });
+
+  addEventListener('hashchange', () => { $('dlMsg').textContent = ''; });
+  addEventListener('hashchange', route);
+  route();
+  window.__T = T; window.__run = run;
+}
+</script>
+</body>
+</html>

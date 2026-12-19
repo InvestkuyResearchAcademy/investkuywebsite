@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvestKuy | Konsultasi Keuangan &amp; Investasi di Yogyakarta</title>
+<meta name="description" content="Konsultasi keuangan dan investasi lewat Zoom bersama InvestKuy dari Yogyakarta, 25 kalkulator gratis Finkuy Check, serta pelatihan dan ujian sertifikasi WPPE-P, WPPE, WMI, CMM, CIMM, dan CIC.">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="InvestKuy | Konsultasi Keuangan &amp; Investasi di Yogyakarta">
+<meta property="og:description" content="Konsultasi keuangan dan investasi lewat Zoom bersama InvestKuy dari Yogyakarta, 25 kalkulator gratis Finkuy Check, serta pelatihan dan ujian sertifikasi WPPE-P, WPPE, WMI, CMM, CIMM, dan CIC.">
+<meta property="og:image" content="og.png">
+<meta property="og:locale" content="id_ID">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f9ff,#07142b);--soft:light-dark(#e3efff,#0c1f40);--ink:light-dark(#0a1a33,#eef5ff);--mute:light-dark(#4a5a72,#a2b4cd);
+--panel:light-dark(#ffffff,#0f2448);--line:light-dark(#cfe0f7,#1f3a66);--blue:#1155d4;--blue2:light-dark(#0d47b3,#6aa3ff);--deep:light-dark(#1b4d92,#0a2a63);--on:#f2f7ff;--sun:#f2b630;--ok:light-dark(#0f7a4a,#4cd18f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0 0 .45em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.2vw,54px)}
+h1 em,h2 em{font-style:italic}
+.typ span span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){.typ span span{animation:typ 4.5s ease-out infinite backwards;animation-delay:calc(var(--i) * 90ms)}}
+.typ span span{color:var(--blue)}
+@keyframes typ{0%,10%{color:var(--ink);transform:none}14%{color:var(--blue);transform:translateY(-.15em)}18%,84%{color:var(--blue);transform:none}94%,100%{color:var(--ink);transform:none}}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:19px;line-height:1.25;font-weight:700}
+p{margin:0 0 1em;max-width:64ch}
+.band{padding-block:clamp(44px,6vw,92px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{text-align:center;max-width:720px;margin:0 auto 36px}
+.head p{margin-inline:auto;color:var(--mute);font-size:18px}
+.tag{display:inline-block;background:var(--soft);color:var(--blue2);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;font-family:inherit;text-decoration:none;border:2px solid var(--blue);background:transparent;color:var(--blue2);cursor:pointer}
+.btn.p{background:var(--blue);color:#fff}
+.btn.y{background:var(--sun);border-color:var(--sun);color:#0a1a33}
+.btn.y:hover{background:#ffc94d;border-color:#ffc94d}
+.btn.w{background:#fff;border-color:#fff;color:#0d47b3}
+.btn.o{border-color:rgba(255,255,255,.6);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.card p{color:var(--mute);font-size:15px;margin:0}
+.g4,.g3,.g6{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g4,.g3,.g6{grid-template-columns:1fr}}
+.ico{width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:26px;height:26px;stroke:var(--blue2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:22px;min-height:72px;padding-inline:max(5vw,16px);max-width:1340px;margin:0 auto}
+.lm{display:block;height:32px;aspect-ratio:321/96;background:light-dark(#1b4d92,#f2f7ff);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.links{display:flex;gap:4px;margin-left:auto;font-weight:500;font-size:15px}
+.links a{text-decoration:none;padding:10px 12px;border-radius:999px}
+.links a:hover{background:var(--soft)}
+nav>.btn{min-height:42px;font-size:15px}
+.srch{position:relative;display:flex;align-items:center;gap:8px;background:light-dark(#f0f2f5,#13284d);border-radius:999px;padding:0 16px;height:44px;width:200px;transition:width .2s,box-shadow .2s}
+.srch:focus-within{width:260px;box-shadow:0 0 0 2px var(--blue)}
+.srch svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.srch input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);outline:none}
+.srch input::placeholder{color:var(--mute)}
+.srch input::-webkit-search-cancel-button{cursor:pointer}
+.sres{position:absolute;top:52px;right:0;width:min(340px,90vw);max-height:60vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 40px -20px rgba(6,20,48,.45);padding:6px;z-index:60}
+.sres a{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;text-decoration:none;font-size:14.5px;color:var(--ink)}
+.sres a small{color:var(--mute);font-size:12px;white-space:nowrap}
+.sres a:hover,.sres a.on{background:var(--soft)}
+.sres p{margin:0;padding:12px;color:var(--mute);font-size:14px}
+#menu{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer}
+@media(max-width:960px){.links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--panel);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
+.links.open{display:flex}#menu{display:grid;place-items:center;margin-left:10px}nav>.btn{display:none}.srch{margin-left:auto;width:170px}.srch:focus-within{width:210px}}
+@media(max-width:480px){.srch{width:120px;padding:0 12px}.srch:focus-within{width:170px}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hero .lead{font-size:18px;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 26px}
+.trust{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px 22px;font-weight:500;font-size:15px}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;flex:none}
+.map{background:var(--deep);border-radius:30px;padding:clamp(18px,3vw,28px);color:var(--on);position:relative;overflow:hidden}
+.map svg{display:block;width:100%;height:auto}
+.map .cap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.map .cap b{font-size:20px}
+.map .st{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+.map .trail{stroke-dasharray:100 100;animation:mTrail 12s linear infinite}
+.map .s1{animation:mS1 12s ease-out infinite}.map .s2{animation:mS2 12s ease-out infinite}.map .s3{animation:mS3 12s ease-out infinite}.map .s4{animation:mS4 12s ease-out infinite}
+.map .sunCore{animation:mSun 5s ease-in-out infinite}
+.map .sunGlow{transform-box:fill-box;transform-origin:center;animation:mGlow 5s ease-in-out infinite}
+.map .cl1{animation:mCl 3s ease-in-out infinite alternate}
+.map .cl2{animation:mCl 4s ease-in-out infinite alternate-reverse}
+}
+@keyframes mTrail{0%,5%{stroke-dashoffset:100;opacity:1}75%,90%{stroke-dashoffset:0;opacity:1}97%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:100;opacity:0}}
+@keyframes mS1{0%,20%{opacity:0;transform:translateY(10px) scale(.9)}25%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes mS2{0%,39%{opacity:0;transform:translateY(10px) scale(.9)}44%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes mS3{0%,52%{opacity:0;transform:translateY(10px) scale(.9)}57%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes mS4{0%,73%{opacity:0;transform:translateY(10px) scale(.9)}78%,90%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
+@keyframes mSun{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes mGlow{0%,100%{opacity:.12;transform:scale(1)}50%{opacity:.28;transform:scale(1.18)}}
+@keyframes mCl{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:-8px}
+.stats a{position:relative;display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px;transition:border-color .2s,transform .2s,box-shadow .2s}
+.stats a::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:700;color:var(--blue2);opacity:.45;transition:opacity .2s,right .2s}
+.stats a:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 12px 24px -16px rgba(17,85,212,.6)}
+.stats a:hover::after{opacity:1;right:16px}
+.stats strong{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1;color:var(--blue2);margin-bottom:6px}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+
+/* pain */
+.pain .card{border-top-left-radius:6px}
+.pain h3{display:flex;gap:10px;align-items:flex-start}
+.reassure{text-align:center;margin:26px auto 0;font-weight:700;font-size:18px;color:var(--blue2);max-width:none}
+
+/* pricing */
+.price{display:flex;flex-direction:column;gap:14px}
+.price.hot{background:var(--deep);color:var(--on);border-color:var(--deep)}
+.price.hot p,.price.hot li{color:#cfdcf2}
+.price .via{font-size:14px;font-weight:700;color:var(--blue2)}
+.price.hot .via{color:var(--sun)}
+.price .amt{font-size:34px;font-weight:800;line-height:1}
+.price .amt small{font-size:15px;font-weight:500;opacity:.75}
+.price ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px;color:var(--mute);flex:1}
+.price li::before{content:"✓";color:var(--blue2);font-weight:800;margin-right:8px}
+.price.hot li::before{color:var(--sun)}
+.price .btn{width:100%}
+.price.hot{position:relative;border:2px solid var(--sun);box-shadow:0 18px 40px -12px rgba(17,85,212,.55);transform:translateY(-6px)}
+.price.hot h3{font-size:24px}
+.badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--sun);color:#0a1a33;font-weight:800;font-size:14px;border-radius:999px;padding:6px 16px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
+.save{display:inline-block;align-self:flex-start;background:rgba(242,182,48,.18);color:var(--sun);font-weight:700;font-size:14px;border-radius:999px;padding:5px 12px}
+.price.hot .btn.w{background:var(--sun);border-color:var(--sun);color:#0a1a33}
+@media(prefers-reduced-motion:no-preference){.price.hot .btn.w{animation:pulse 2.4s ease-in-out infinite}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(242,182,48,.25)}}
+
+/* promo pop-up */
+.pop{border:0;padding:0;background:transparent;max-width:min(440px,calc(100vw - 32px));width:100%;color:var(--on);overflow:visible}
+.pop::backdrop{background:rgba(6,20,48,.6);backdrop-filter:blur(3px)}
+.pop .pc{position:relative;background:var(--deep);border:2px solid var(--sun);border-radius:26px;padding:34px 26px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.pop[open] .pc{animation:popIn .35s ease-out}
+@keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.pop .badge{top:-16px}
+.pop .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:24px;line-height:1;cursor:pointer;font-family:inherit}
+.pop .x:hover{background:rgba(255,255,255,.2)}
+.pop .via{color:var(--sun);font-weight:700;font-size:14px}
+.pop h3{font-size:26px;margin:4px 0 6px;color:#fff}
+.pop .amt{font-size:34px;font-weight:800;color:#fff;margin:6px 0 8px}
+.pop .amt small{font-size:16px;font-weight:600;color:#cfdcf2}
+.pop ul{list-style:none;padding:0;margin:16px 0 20px;display:grid;gap:8px;color:#cfdcf2}
+.pop li::before{content:"✓";color:var(--sun);font-weight:800;margin-right:8px}
+.pop .acts{display:grid;gap:10px}
+.pop .btn.w{background:var(--sun);border-color:var(--sun);color:#0a1a33}
+.pop .cm{display:block;width:100%;height:auto;border-radius:16px;margin:4px 0 14px}
+
+.nm{max-width:560px;margin:0 auto 24px;display:grid;gap:6px}
+.nm label{font-weight:700}
+.nm input{min-height:50px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:16px "Plus Jakarta Sans",system-ui,sans-serif;padding:0 16px}
+.nm input:focus{outline:3px solid var(--sun);outline-offset:1px}
+.nm span{font-size:14px;color:var(--mute)}
+.extra{max-width:820px;margin:28px auto 0;background:var(--panel);border:1px dashed var(--line);border-radius:20px;padding:20px 24px;text-align:center}
+.extra b{display:block;font-size:18px;margin-bottom:6px}
+.extra p{color:var(--mute);font-size:15px;margin:0 auto 10px}
+.extra a{font-weight:700;color:var(--blue2)}
+.cg{margin-bottom:28px}.cg>h3{font-size:22px;margin-bottom:4px}.cg>p{color:var(--mute);margin-bottom:16px}
+.cert{display:flex;flex-direction:column;gap:8px}
+.cert .code{font-size:34px;font-weight:800;line-height:1;color:var(--blue2)}
+.cert b{font-size:16px}
+.cert p{flex:1}
+.pr{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:6px 0 12px}
+.pr div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:var(--bg)}
+.pr div+div{border-top:1px solid var(--line)}
+.pr small{font-size:14px;color:var(--mute);line-height:1.3}
+.pr small em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--ok)}
+.pr strong{font-size:18px;line-height:1.2;white-space:nowrap;color:var(--ink)}
+.pr div.alt{background:var(--soft)}
+.pr div.alt strong{color:var(--blue2)}
+/* founder */
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:var(--soft);border-radius:30px;padding:clamp(22px,4vw,48px)}
+.avatar{width:clamp(120px,18vw,190px);height:auto;object-fit:cover;aspect-ratio:1;border-radius:50%;background:var(--deep);display:grid;place-items:center;color:var(--on);font-size:clamp(36px,5vw,56px);font-weight:800;border:6px solid var(--panel)}
+.founder .soc{display:flex;gap:10px;margin-top:18px}
+.founder .li{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:10px;background:#0a66c2;color:#fff;text-decoration:none;box-shadow:0 6px 16px -8px rgba(10,102,194,.7);transition:background .2s,transform .2s}
+.founder .ig2{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);box-shadow:0 6px 16px -8px rgba(214,36,159,.7)}
+.founder .li:hover{transform:translateY(-1px)}.founder .li:not(.ig2):hover{background:#004182}
+.founder .role{color:var(--blue2);font-weight:700;margin-bottom:6px}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.team .avatar{width:clamp(96px,11vw,140px)}
+.team .founder h2{font-size:clamp(22px,2.4vw,28px)}
+@media(max-width:900px){.team{grid-template-columns:1fr}}
+@media(max-width:640px){.founder{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto}.founder p{margin-inline:auto}}
+
+/* steps */
+.steps{background:var(--deep);color:var(--on)}
+.steps .head p{color:#b9cbe6}
+.steps .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.steps .row>div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:24px}
+.steps .n{width:44px;height:44px;border-radius:50%;background:var(--sun);color:#0a1a33;display:grid;place-items:center;font-weight:800;margin-bottom:14px}
+.steps p{color:#cfdcf2;margin:0;font-size:15px}
+@media(prefers-reduced-motion:no-preference){
+.steps .row>div{animation:stepGo 7.5s ease-in-out infinite}
+.steps .row>div .n{animation:stepN 7.5s ease-in-out infinite}
+.steps .row>div:nth-child(2),.steps .row>div:nth-child(2) .n{animation-delay:2.5s}
+.steps .row>div:nth-child(3),.steps .row>div:nth-child(3) .n{animation-delay:5s}
+}
+@keyframes stepGo{0%,40%,100%{transform:none;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);box-shadow:none}12%,28%{transform:translateY(-10px);background:rgba(255,255,255,.16);border-color:var(--sun);box-shadow:0 18px 36px -18px rgba(0,0,0,.6)}}
+@keyframes stepN{0%,40%,100%{transform:none;box-shadow:none}12%,28%{transform:scale(1.12);box-shadow:0 0 0 8px rgba(242,182,48,.25)}}
+@media(max-width:760px){.steps .row{grid-template-columns:1fr}}
+
+/* tools */
+.tool{display:flex;gap:16px;align-items:flex-start;text-decoration:none}
+.tool .ico{flex:none;margin:0}
+#tools{grid-template-columns:repeat(12,minmax(0,1fr));row-gap:22px}
+#tools .tool{grid-column:span 3;flex-direction:column}
+#tools .tool.hl{grid-column:span 6;flex-direction:row;position:relative;background:var(--deep);border:2px solid var(--sun);color:var(--on);padding:30px 26px 26px;box-shadow:0 18px 40px -16px rgba(17,85,212,.55)}
+.tool.hl h3{color:#fff;font-size:22px}
+.tool.hl p{color:#cfdcf2}
+.tool.hl .ico{background:var(--sun)}
+.tool.hl .ico svg{stroke:#0a1a33}
+.tool.hl .badge{left:26px;transform:none}
+.tool.hl .go{background:var(--sun);color:#0a1a33;font-size:15px;padding:10px 18px}
+.tool.hl:hover .go{background:#ffc94d}
+@media(prefers-reduced-motion:no-preference){.tool.hl .go{animation:pulse 2.4s ease-in-out infinite}}
+@media(max-width:1000px){#tools .tool{grid-column:span 6}#tools .tool.hl{grid-column:span 12}}
+@media(max-width:600px){#tools .tool,#tools .tool.hl{grid-column:span 12}#tools .tool.hl{flex-direction:column}}
+.tool .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 16px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:14px;transition:background .2s,gap .2s}
+.tool .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tool:hover .go{background:var(--blue2);gap:10px}
+@media(prefers-reduced-motion:no-preference){
+#why .card{animation:whyGo 8s ease-in-out infinite}
+#why .ico{animation:icoBg 8s ease-in-out infinite}
+#why .ico svg{animation:icoSun 8s ease-in-out infinite}
+#why .card:nth-child(even),#why .card:nth-child(even) .ico,#why .card:nth-child(even) .ico svg{animation-delay:-4s}
+}
+@keyframes whyGo{0%,55%,100%{transform:none;border-color:var(--line);box-shadow:none}12%,43%{transform:translateY(-8px);border-color:var(--sun);box-shadow:0 18px 36px -20px rgba(17,85,212,.55)}}
+@keyframes icoBg{0%,55%,100%{background:var(--soft)}12%,43%{background:var(--deep)}}
+@keyframes icoSun{0%,55%,100%{stroke:var(--blue2)}12%,43%{stroke:var(--sun)}}
+.tool:hover{border-color:var(--blue)}
+.center{text-align:center;margin-top:26px}
+
+.sub{margin-top:44px;scroll-margin-top:80px}.sub>h3{font-size:clamp(22px,2.4vw,28px);text-align:center;margin-bottom:6px}.sub>p{text-align:center;color:var(--mute);margin:0 auto 22px}
+/* programs */
+.prog{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.prog .th{height:140px}
+.prog .th svg{width:100%;height:100%;display:block}
+.prog .b{padding:22px;text-align:center;display:flex;flex-direction:column;align-items:center}
+
+/* testimonial */
+
+/* faq */
+.faq{max-width:860px;margin:0 auto}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 22px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--blue2);flex:none}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute)}
+
+/* cta/footer */
+.cta{padding-top:0}
+.cta .box{background:var(--blue);color:#fff;border-radius:32px;padding:clamp(28px,5vw,60px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center}
+.cta p{color:#dbe8ff;margin:0}
+.cta .acts{justify-content:flex-end;margin:0}
+@media(max-width:860px){.cta .box{grid-template-columns:1fr}.cta .acts{justify-content:flex-start}}
+footer{background:light-dark(#0a2a63,#050f22);color:#b9cbe6;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
+footer .disc{margin-top:28px;font-size:13.5px;line-height:1.6;color:#b9cbe6}
+footer .disc b{color:var(--on)}
+#privasi{margin-top:14px;background:#0e3373;border:1px solid #1f3d75;border-radius:16px;padding:0 18px;color:#b9cbe6}
+#privasi summary{color:var(--on);padding:12px 0}
+#privasi p{font-size:14px;margin:0 0 12px}
+footer h4{color:var(--on);margin:0 0 10px;font-size:16px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+footer .lm{background:#f2f7ff;height:38px;margin-bottom:12px}
+footer .pt{margin:-4px 0 12px;color:var(--on);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;line-height:1.6}
+footer .ct{gap:10px}
+footer .ct a{display:flex;align-items:center;gap:10px}
+footer .ct svg{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;background:#123a7d;color:#f2f7ff;transition:background .2s}
+footer .ct a:hover svg{background:var(--blue)}
+footer .copy,.copy{margin-top:32px;padding-top:18px;border-top:1px solid #1f3d75;font-size:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:860px){footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header>
+<nav aria-label="Utama">
+  <a href="#beranda" aria-label="InvestKuy, ke beranda"><span class="lm" aria-hidden="true"></span></a>
+  <div class="links" id="links">
+    <a href="#beranda">Beranda</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#alat">Finkuy Check</a>
+    <a href="#sertifikasi">Sertifikasi</a>
+    <a href="https://bit.ly/GrupwhatsappInvestkuy">Grup komunitas</a>
+  </div>
+  <div class="srch" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" type="search" placeholder="Cari" aria-label="Cari di InvestKuy" autocomplete="off" aria-controls="qList" aria-expanded="false">
+    <div class="sres" id="qList" role="listbox" hidden></div>
+  </div>
+  <button id="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="links">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+</header>
+
+<main>
+<section class="band" id="beranda">
+  <div class="wrap hero">
+    <div>
+      <span class="tag">Teman keuangan &amp; investasimu</span>
+      <h1>Atur uangmu hari ini,<br><em>tumbuhkan untuk nanti.</em></h1>
+      <p class="lead">Menemani dan memetakan kondisi keuangan, menentukan prioritas, lalu mulai berinvestasi dengan realistis.</p>
+      <div class="acts">
+        <a class="btn y" href="#layanan">Mulai konsultasi</a>
+        <a class="btn" href="alat/index.html">Coba alat gratis</a>
+      </div>
+    </div>
+
+    <div class="map">
+      <div class="cap"><b>Peta finansialmu</b></div>
+      <svg viewBox="0 0 520 440" role="img" aria-label="Peta finansial: jalur mendaki gunung dengan empat titik, yaitu kondisi sekarang, prioritas, tujuan keuangan, dan perjalanan bertahap menuju puncak">
+        <defs>
+          <linearGradient id="mSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fdc"/><stop offset="1" stop-color="#1b4d92"/></linearGradient>
+          <linearGradient id="mFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b93ea"/><stop offset="1" stop-color="#3f7fe6"/></linearGradient>
+          <linearGradient id="mMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a63c4"/><stop offset="1" stop-color="#1f56b0"/></linearGradient>
+          <linearGradient id="mNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16468f"/><stop offset="1" stop-color="#0d2f66"/></linearGradient>
+          <radialGradient id="mSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd772"/><stop offset="1" stop-color="#f2b630"/></radialGradient>
+          <filter id="mSh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#061a40" flood-opacity=".35"/></filter>
+        </defs>
+        <rect width="520" height="440" rx="22" fill="url(#mSky)"/>
+        <circle class="sunGlow" cx="96" cy="86" r="60" fill="#f2b630" opacity=".12"/>
+        <circle class="sunCore" cx="96" cy="86" r="34" fill="url(#mSun)"/>
+        <g fill="#f2f7ff" opacity=".35"><g class="cl1"><ellipse cx="200" cy="70" rx="34" ry="9"/><ellipse cx="226" cy="62" rx="22" ry="9"/></g><g class="cl2"><ellipse cx="360" cy="150" rx="28" ry="7"/><ellipse cx="380" cy="144" rx="16" ry="6"/></g></g>
+        <!-- far range -->
+        <path d="M0 250 L70 190 L120 220 L200 140 L270 200 L330 160 L430 60 L520 150 V440 H0Z" fill="url(#mFar)" opacity=".7"/>
+        <path d="M430 60 L452 82 L440 80 L430 92 L420 80 L408 84Z" fill="#f2f7ff" opacity=".9"/>
+        <path d="M200 140 L214 154 L204 152 L196 160 L188 152Z" fill="#f2f7ff" opacity=".7"/>
+        <!-- mid range -->
+        <path d="M0 300 Q90 240 170 270 T330 230 T520 250 V440 H0Z" fill="url(#mMid)"/>
+        <!-- near hill -->
+        <path d="M0 370 Q120 320 260 350 T520 330 V440 H0Z" fill="url(#mNear)"/>
+        <!-- road -->
+        <path id="road" d="M30 430 C120 410 90 360 160 352 S290 350 296 300 S230 236 300 214 S400 170 430 96" fill="none" stroke="#0a2552" stroke-width="22" stroke-linecap="round" opacity=".45"/>
+        <path d="M30 430 C120 410 90 360 160 352 S290 350 296 300 S230 236 300 214 S400 170 430 96" fill="none" stroke="#e7f0ff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M30 430 C120 410 90 360 160 352 S290 350 296 300 S230 236 300 214 S400 170 430 96" fill="none" stroke="#f2b630" stroke-width="2.5" stroke-dasharray="8 9" stroke-linecap="round"/>
+        <path class="trail" pathLength="100" d="M30 430 C120 410 90 360 160 352 S290 350 296 300 S230 236 300 214 S400 170 430 96" fill="none" stroke="#f2b630" stroke-width="6" stroke-linecap="round"/>
+        <!-- trees -->
+        <g fill="#0b3584"><path d="M470 360 l14 -34 l14 34z"/><path d="M490 368 l11 -26 l11 26z"/><path d="M40 330 l12 -30 l12 30z"/><path d="M220 400 l10 -24 l10 24z"/></g>
+        <!-- summit flag -->
+        <path d="M430 96 V52" stroke="#f2f7ff" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M432 52 L466 62 L432 74Z" fill="#f2b630"/>
+        <!-- stops -->
+        <g font-family="Plus Jakarta Sans, sans-serif">
+          <g class="st s1">
+            <circle cx="160" cy="352" r="13" fill="#1155d4" stroke="#fff" stroke-width="4"/>
+            <rect x="18" y="268" width="168" height="54" rx="14" fill="#fff" filter="url(#mSh)"/>
+            <circle cx="42" cy="295" r="13" fill="#e3efff"/><text x="42" y="300" text-anchor="middle" font-size="15" font-weight="800" fill="#1155d4">1</text>
+            <text x="62" y="291" font-size="14" font-weight="800" fill="#0a1a33">Kondisi sekarang</text>
+            <text x="62" y="309" font-size="12.5" font-weight="500" fill="#4a5a72">Arus kas &amp; utang</text>
+          </g>
+          <g class="st s2">
+            <circle cx="296" cy="300" r="13" fill="#1155d4" stroke="#fff" stroke-width="4"/>
+            <rect x="318" y="282" width="184" height="54" rx="14" fill="#fff" filter="url(#mSh)"/>
+            <circle cx="342" cy="309" r="13" fill="#e3efff"/><text x="342" y="314" text-anchor="middle" font-size="15" font-weight="800" fill="#1155d4">2</text>
+            <text x="362" y="305" font-size="14" font-weight="800" fill="#0a1a33">Prioritas</text>
+            <text x="362" y="323" font-size="12.5" font-weight="500" fill="#4a5a72">Dana darurat dulu</text>
+          </g>
+          <g class="st s3">
+            <circle cx="300" cy="214" r="13" fill="#1155d4" stroke="#fff" stroke-width="4"/>
+            <rect x="62" y="180" width="208" height="54" rx="14" fill="#fff" filter="url(#mSh)"/>
+            <circle cx="86" cy="207" r="13" fill="#e3efff"/><text x="86" y="212" text-anchor="middle" font-size="15" font-weight="800" fill="#1155d4">3</text>
+            <text x="106" y="203" font-size="14" font-weight="800" fill="#0a1a33">Tujuan keuangan</text>
+            <text x="106" y="221" font-size="12.5" font-weight="500" fill="#4a5a72">Rumah hingga pensiun</text>
+          </g>
+          <g class="st s4">
+            <circle cx="430" cy="96" r="14" fill="#f2b630" stroke="#fff" stroke-width="4"/>
+            <rect x="244" y="112" width="170" height="54" rx="14" fill="#f2b630" filter="url(#mSh)"/>
+            <circle cx="268" cy="139" r="13" fill="#fff"/><text x="268" y="144" text-anchor="middle" font-size="15" font-weight="800" fill="#0a1a33">4</text>
+            <text x="288" y="135" font-size="14" font-weight="800" fill="#0a1a33">Tujuan tercapai</text>
+            <text x="288" y="153" font-size="12.5" font-weight="500" fill="#0a1a33">Langkah bertahap</text>
+          </g>
+          <g filter="url(#mSh)"><rect x="24" y="378" width="78" height="30" rx="15" fill="#f2b630"/></g>
+          <text x="63" y="398" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0a1a33">Mulai</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap stats" style="margin-top:28px">
+    <a href="#sertifikasi"><strong>6</strong><span>Program sertifikasi</span></a>
+    <a href="alat/index.html"><strong>25</strong><span>Kalkulator keuangan gratis</span></a>
+    <a href="#layanan"><strong>1:1</strong><span>Pendampingan personal</span></a>
+  </div>
+</section>
+
+<section class="band pain" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Kamu tidak sendirian</span>
+      <h2>Pernah merasa seperti ini?</h2>
+    </div>
+    <div class="g4" id="pain"></div>
+    <p class="reassure">Tidak apa-apa. Selalu ada langkah kecil pertama yang bisa diambil.</p>
+  </div>
+</section>
+
+<section class="band" id="layanan" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Layanan</span>
+      <h2>Pilih sesi yang <em>paling pas</em></h2>
+      <p>Semua paket ditangani langsung oleh perencana keuangan InvestKuy.</p>
+    </div>
+    <div class="nm"><label for="nama">Nama kamu</label><input id="nama" type="text" autocomplete="name" placeholder="Tulis namamu agar admin bisa menyapa"></div>
+    <div class="g3" id="prices" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),400px));justify-content:center"></div>
+    <div class="extra"><b>Butuh konsultasi yang lebih personal?</b><p>Jika tersedia, tanyakan kepada admin mengenai opsi konsultasi privat 1-on-1, sesi tambahan, tarif, durasi, dan cakupan layanan. Layanan tambahan tidak diasumsikan termasuk dalam harga paket di atas.</p><a href="https://wa.me/6289519112002?text=Halo%2C%20saya%20ingin%20bertanya%20tentang%20konsultasi%20privat%201-on-1%20InvestKuy">Tanya admin</a></div>
+    <div id="program" class="sub">
+      <h3>Grup Komunitas InvestKuy</h3>
+      <p>Gabung bersama komunitas InvestKuy untuk belajar keuangan dan investasi bersama.</p>
+      <div class="g3" id="progs" style="grid-template-columns:minmax(0,520px);justify-content:center"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tentang">
+  <div class="wrap">
+    <div class="head">
+      <h2>Board of Directors</h2>
+    </div>
+    <div class="team">
+    <div class="founder">
+      <img class="avatar" src="founder.jpg" alt="Foto Ardho Zuhri Falah, Founder &amp; Chief Executive Officer InvestKuy" width="400" height="400">
+      <div>
+        <div class="role">Founder &amp; Chief Executive Officer</div>
+        <h2 style="margin-bottom:.3em">Ardho Zuhri Falah</h2>
+        <p style="font-weight:700;margin-bottom:.6em">S.Akun., AWPS., CIC.</p>
+        <div class="soc"><a class="li" id="liLink" href="https://www.linkedin.com/search/results/all/?keywords=Ardho%20Zuhri%20Falah" aria-label="Lihat profil LinkedIn Ardho Zuhri Falah"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg></a><a class="li ig2" href="https://www.instagram.com/_eddho/" aria-label="Instagram Ardho Zuhri Falah"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg></a></div>
+      </div>
+    </div>
+    <div class="founder">
+      <img class="avatar" src="cofounder1.jpg" alt="Foto Ahmad Faris Mu&#39;tashim, Co-Founder &amp; Chief Investment Officer InvestKuy" width="400" height="400">
+      <div>
+        <div class="role">Co-Founder &amp; Chief Investment Officer</div>
+        <h2 style="margin-bottom:.3em">Ahmad Faris Mu&#39;tashim</h2>
+        <p style="font-weight:700;margin-bottom:.6em">SE., AWP., RTA., RSA.</p>
+        <div class="soc"><a class="li" href="https://www.linkedin.com/in/ahmad-faris-m/" aria-label="Lihat profil LinkedIn Ahmad Faris Mu&#39;tashim"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg></a><a class="li ig2" href="https://www.instagram.com/ahmadfar.__/" aria-label="Instagram Ahmad Faris Mu&#39;tashim"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg></a></div>
+      </div>
+    </div>
+    <div class="founder">
+      <img class="avatar" src="cofounder2.jpg" alt="Foto Febrian Eka Putri, Chief Financial Officer InvestKuy" width="400" height="400">
+      <div>
+        <div class="role">Chief Financial Officer</div>
+        <h2 style="margin-bottom:.3em">Febrian Eka Putri</h2>
+        <p style="font-weight:700;margin-bottom:.6em">S.Ak., BKP.</p>
+        <div class="soc"><a class="li" href="https://www.linkedin.com/in/febrian-eka-putri/" aria-label="Lihat profil LinkedIn Febrian Eka Putri"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg></a><a class="li ig2" href="https://www.instagram.com/febrianeka.putri/" aria-label="Instagram Febrian Eka Putri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg></a></div>
+      </div>
+    </div>
+    <div class="founder">
+      <img class="avatar" src="cofounder3.jpg" alt="Foto Amanda Dwi Putri, Chief Technology Officer InvestKuy" width="400" height="400">
+      <div>
+        <div class="role">Chief Technology Officer</div>
+        <h2 style="margin-bottom:.3em">Amanda Dwi Putri</h2>
+        <p style="font-weight:700;margin-bottom:.6em">S.Ak.</p>
+        <div class="soc"><a class="li" href="https://www.linkedin.com/in/amandadwiputri/" aria-label="Lihat profil LinkedIn Amanda Dwi Putri"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#fff" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg></a><a class="li ig2" href="https://www.instagram.com/p.ad____/" aria-label="Instagram Amanda Dwi Putri"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg></a></div>
+      </div>
+    </div>
+    <div class="founder">
+      <img class="avatar" src="cofounder4.jpg" alt="Foto Farhan Lubis, Chief Marketing Officer InvestKuy" width="400" height="400">
+      <div>
+        <div class="role">Chief Marketing Officer</div>
+        <h2 style="margin-bottom:.3em">Farhan Lubis</h2>
+        <p style="font-weight:700;margin-bottom:.6em">S.Akun.</p>
+      </div>
+    </div>
+    <div class="founder">
+      <img class="avatar" src="cofounder5.jpg" alt="Foto M. Zidane Saputra Zus, Chief Commercial Officer InvestKuy" width="400" height="400">
+      <div>
+        <div class="role">Chief Commercial Officer</div>
+        <h2 style="margin-bottom:.3em">M. Zidane Saputra Zus</h2>
+        <p style="font-weight:700;margin-bottom:.6em">CIC.</p>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Kenapa InvestKuy</span>
+      <h2>Didampingi, bukan digurui</h2>
+    </div>
+    <div class="g4" id="why"></div>
+  </div>
+</section>
+
+<section class="band steps">
+  <div class="wrap">
+    <div class="head">
+      <h2>Cara kerjanya</h2>
+      <p>Tiga langkah sederhana dari bingung menjadi punya rencana.</p>
+    </div>
+    <div class="row">
+      <div><div class="n">1</div><h3>Ceritakan kondisimu</h3><p>Pemasukan, pengeluaran, utang, dan tujuan. Semua dijaga kerahasiaannya.</p></div>
+      <div><div class="n">2</div><h3>Temukan prioritas</h3><p>Kami bantu urutkan mana yang perlu dibereskan dulu: dana darurat, cicilan, atau investasi.</p></div>
+      <div><div class="n">3</div><h3>Susun langkah berikutnya</h3><p>Selesai sesi dengan langkah yang jelas dan bisa langsung dijalankan bulan ini.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="alat">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Finkuy Check</span>
+      <h2>Hitung sendiri, kapan saja</h2>
+      <p>Kumpulan kalkulator untuk memeriksa kondisi dan merencanakan tujuan keuanganmu.</p>
+    </div>
+    <div class="g6" id="tools"></div>
+    <div class="center"><a class="btn p" href="alat/index.html">Lihat semua 25 kalkulator</a></div>
+    <p class="note" style="text-align:center;margin:18px auto 0">Hasil alat bersifat edukasi, bukan jaminan hasil atau pengganti konsultasi profesional.</p>
+  </div>
+</section>
+
+<section class="band" id="sertifikasi" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Sertifikasi</span>
+      <h2>Belajar sampai <em class="typ" aria-label="tersertifikasi"><span aria-hidden="true"><span style="--i:0">t</span><span style="--i:1">e</span><span style="--i:2">r</span><span style="--i:3">s</span><span style="--i:4">e</span><span style="--i:5">r</span><span style="--i:6">t</span><span style="--i:7">i</span><span style="--i:8">f</span><span style="--i:9">i</span><span style="--i:10">k</span><span style="--i:11">a</span><span style="--i:12">s</span><span style="--i:13">i</span></span></em></h2>
+      <p>Program persiapan sertifikasi pasar modal dan sertifikasi profesi keuangan bersama InvestKuy.</p>
+    </div>
+    <div id="certs"></div>
+    <p class="note" style="text-align:center;margin:18px auto 0"><b>Semua harga sudah termasuk biaya ujian dan pelatihan.</b> Harga khusus mahasiswa dan dosen berlaku dengan syarat. Jadwal kelas dan cara pendaftaran bisa ditanyakan ke admin.</p>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><span class="tag">FAQ</span><h2>Pertanyaan yang sering muncul</h2></div>
+    <div class="faq">
+      <details><summary>Apakah harus punya penghasilan besar untuk konsultasi?</summary><p>Tidak. Rencana keuangan disusun dari kondisi yang ada sekarang, berapa pun penghasilannya.</p></details>
+      <details><summary>Saya benar-benar pemula, apakah cocok?</summary><p>Sangat cocok. Kami mulai dari dasar seperti mencatat pengeluaran dan menyiapkan dana darurat sebelum masuk ke investasi.</p></details>
+      <details><summary>Konsultasinya lewat apa?</summary><p>Semua sesi konsultasi berlangsung lewat Zoom, 45 menit per sesi. Kamu cukup bergabung dari ponsel atau laptop.</p></details>
+      <details><summary>Paket mana yang sebaiknya saya pilih?</summary><p>Untuk satu kali konsultasi, pilih Paket Sapa. Untuk pendampingan beberapa sesi, pilih Paket Ngobrol. Admin bisa membantu memilih lewat WhatsApp.</p></details>
+      <details><summary>Bagaimana cara memesan jadwal?</summary><p>Tekan tombol “Pilih paket” di bagian Layanan. WhatsApp akan terbuka dengan pesan yang sudah terisi, lalu admin mengonfirmasi jadwal sesi Zoom lewat WhatsApp di <a href="https://wa.me/6289519112002">0895-1911-2002</a>.</p></details>
+      <details><summary>Apakah kalkulator Finkuy Check bisa menggantikan konsultasi?</summary><p>Tidak sepenuhnya. Kalkulator membantu memberi gambaran awal, sedangkan konsultasi menyesuaikan rencana dengan situasi pribadimu.</p></details>
+      <details><summary>Apakah InvestKuy menjual produk investasi?</summary><p>Tidak. InvestKuy berfokus pada edukasi dan perencanaan keuangan. Kami tidak menjual produk investasi dan tidak memberikan rekomendasi jual beli efek tertentu.</p></details>
+      <details><summary>Bagaimana data saya dijaga?</summary><p>Data yang kamu bagikan hanya dipakai untuk keperluan konsultasi. Selengkapnya ada di <a href="#privasi" data-priv>kebijakan privasi</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="kontak">
+  <div class="wrap box">
+    <div>
+      <h2>Siap ambil langkah pertama?</h2>
+      <p>Ngobrol santai dulu dengan admin.</p>
+    </div>
+    <div class="acts">
+      <a class="btn w" href="https://wa.me/6289519112002?text=Halo%2C%20saya%20ingin%20mulai%20konsultasi%20dengan%20InvestKuy">Mulai konsultasi via WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="promo" class="pop" aria-labelledby="promoT">
+  <div class="pc">
+    <span class="badge">★ Pilihan terbaik</span>
+    <button class="x" type="button" aria-label="Tutup">×</button>
+    <span class="via">Penawaran utama · Zoom meeting</span>
+    <h3 id="promoT">Paket Ngobrol</h3>
+    <div class="amt">Rp300.000 <small>/ 3 sesi</small></div>
+    <span class="save">Setara 3 sesi Paket Sapa (Rp450.000). Hemat Rp150.000</span>
+    <ul><li>3 sesi Zoom, 45 menit per sesi</li><li>Ringkasan prioritas keuangan</li><li>Evaluasi progres di sesi berikutnya</li></ul>
+    <div class="acts">
+      <a class="btn w" id="promoWa" href="https://wa.me/6289519112002">Pesan Paket Ngobrol via WhatsApp</a>
+      <a class="btn o" id="promoMore" href="#layanan">Lihat detail paket</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="promo2" class="pop" aria-labelledby="promo2T">
+  <div class="pc">
+    <span class="badge">★ Ayo bergabung</span>
+    <button class="x" type="button" aria-label="Tutup">×</button>
+    <svg class="cm" viewBox="0 0 320 140" aria-hidden="true"><rect width="320" height="140" fill="#8fbaff"/><circle cx="40" cy="20" r="60" fill="#fff" opacity=".08"/><circle cx="300" cy="130" r="70" fill="#0a2a63" opacity=".18"/><g><rect x="38" y="38" width="70" height="26" rx="13" fill="#fff"/><path d="M50 64l-6 8 14-8z" fill="#fff"/><rect x="50" y="47" width="44" height="4" rx="2" fill="#1155d4" opacity=".6"/><rect x="50" y="54" width="28" height="4" rx="2" fill="#1155d4" opacity=".4"/></g><g><rect x="212" y="68" width="72" height="26" rx="13" fill="#e3efff"/><path d="M272 94l8 8-16-8z" fill="#e3efff"/><rect x="224" y="77" width="46" height="4" rx="2" fill="#0a2a63" opacity=".5"/><rect x="224" y="84" width="30" height="4" rx="2" fill="#0a2a63" opacity=".35"/></g><g transform="translate(124 34) scale(3)"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.2.7-.6.9-.6.3-1.5.3-2.6-.2a8 8 0 0 1-3.7-3.7c-.5-1-.5-1.9-.2-2.4z" fill="#1155d4"/></g></svg>
+    <span class="via">Komunitas InvestKuy · Grup WhatsApp</span>
+    <h3 id="promo2T">Belajar keuangan bareng, yuk!</h3>
+    <p style="color:#cfdcf2;margin:6px 0 20px">Gabung bersama komunitas InvestKuy untuk belajar keuangan dan investasi bersama. Ruang berbagi dan belajar sesama investor pemula.</p>
+    <div class="acts">
+      <a class="btn w" id="promo2Go" href="https://bit.ly/GrupwhatsappInvestkuy">Gabung Komunitas InvestKuy</a>
+      <button class="btn o" type="button" id="promo2No">Nanti saja</button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <span class="lm" role="img" aria-label="InvestKuy"></span>
+      <p class="pt">PT Investasikan Masa Depanmu</p>
+      <p>Teman perencanaan keuangan dan investasi untuk Indonesia.</p>
+    </div>
+    <div><h4>Menu</h4><ul><li><a href="#tentang">Tentang</a></li><li><a href="#layanan">Layanan</a></li><li><a href="#alat">Finkuy Check</a></li><li><a href="#sertifikasi">Sertifikasi</a></li><li><a href="https://bit.ly/GrupwhatsappInvestkuy">Grup komunitas</a></li></ul></div>
+    <div><h4>Kontak</h4><ul class="ct"><li><a href="https://wa.me/6289519112002" aria-label="WhatsApp admin 0895-1911-2002"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.2.7-.6.9-.6.3-1.5.3-2.6-.2a8 8 0 0 1-3.7-3.7c-.5-1-.5-1.9-.2-2.4z" fill="currentColor" stroke="none"/></svg><span>0895-1911-2002</span></a></li><li><a href="mailto:investkuy@gmail.com" aria-label="Email investkuy@gmail.com"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg><span>investkuy@gmail.com</span></a></li><li><a href="https://www.instagram.com/investkuy_id/" aria-label="Instagram @investkuy_id"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>@investkuy_id</span></a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Daerah+Istimewa+Yogyakarta" aria-label="Lokasi di Google Maps: Daerah Istimewa Yogyakarta"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Daerah Istimewa Yogyakarta</span></a></li></ul></div>
+  </div>
+  <div class="wrap" style="display:block">
+    <p class="disc"><b>Disclaimer.</b> Layanan InvestKuy bersifat edukasi dan perencanaan keuangan. Kami tidak menjual produk investasi dan tidak memberikan rekomendasi jual beli efek tertentu. Keputusan investasi sepenuhnya ada pada klien.</p>
+    <details id="privasi"><summary>Kebijakan privasi</summary>
+      <p>Data yang kamu kirim lewat WhatsApp, email, atau selama sesi Zoom, seperti nama, nomor kontak, dan gambaran kondisi keuangan, hanya dipakai untuk menjadwalkan dan menjalankan konsultasi. InvestKuy tidak menjual atau menyebarkan data tersebut.</p>
+      <p>Angka yang kamu isi di kalkulator Finkuy Check diolah di perangkatmu sendiri dan tidak dikirim ke InvestKuy. Untuk bertanya atau meminta data dihapus, hubungi <a href="mailto:investkuy@gmail.com">investkuy@gmail.com</a>.</p>
+    </details>
+  </div>
+  <div class="wrap copy"><span>© 2026 InvestKuy. Seluruh hak dilindungi.</span><a href="#privasi" data-priv>Kebijakan privasi</a></div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const menu = $('menu'), links = $('links');
+  menu.addEventListener('click', () => menu.setAttribute('aria-expanded', links.classList.toggle('open')));
+  links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.classList.remove('open'); menu.setAttribute('aria-expanded', false); } });
+
+  const I = {
+    wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/>',
+    card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+    target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    chart: '<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.4 7.7-8 9-4.6-1.3-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+    steps: '<path d="M4 20h5v-5h5v-5h6"/>',
+    pulse: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+    home: '<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+    cap: '<path d="M3 9l9-4 9 4-9 4z"/><path d="M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4"/>',
+    doc: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>',
+    scale: '<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6h6zM19 8l-3 6h6z"/>'
+  };
+  const ic = k => `<div class="ico"><svg viewBox="0 0 24 24">${I[k]}</svg></div>`;
+
+  $('pain').innerHTML = [
+    ['wallet','Gaji cepat habis','Baru tanggal belasan, saldo sudah menipis dan tidak tahu ke mana perginya.'],
+    ['card','Cicilan terasa berat','Paylater, kartu kredit, dan kredit kendaraan menumpuk tiap bulan.'],
+    ['target','Tujuan belum jelas','Ingin menabung, tapi untuk apa dan berapa targetnya masih abu-abu.'],
+    ['chart','Ragu mulai investasi','Takut rugi, bingung memilih instrumen, dan khawatir tertipu.']
+  ].map(([i,t,d]) => `<div class="card">${ic(i)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const wa = 'https://wa.me/6289519112002';
+  $('prices').innerHTML = [
+    {n:'Paket Sapa',via:'Zoom meeting',a:'Rp150.000',u:'/ sesi',d:'Untuk membahas satu topik keuangan secara tuntas dalam satu sesi.',l:['1 sesi Zoom, 45 menit','Jadwal fleksibel','Cocok untuk pemula']},
+    {n:'Paket Ngobrol',via:'Zoom meeting',a:'Rp300.000',u:'/ 3 sesi',d:'Pendampingan bertahap sampai kamu punya rencana keuangan yang jelas dan mulai berjalan.',l:['3 sesi Zoom, 45 menit per sesi','Ringkasan prioritas keuangan','Rencana langkah awal tertulis','Evaluasi progres di sesi berikutnya'],hot:1,badge:'Pilihan terbaik',save:'Setara 3 sesi Paket Sapa (Rp450.000). Hemat Rp150.000'}
+  ].map(p => `<div class="card price${p.hot?' hot':''}">${p.badge?`<span class="badge">★ ${p.badge}</span>`:''}<span class="via">${p.via}</span><h3 style="margin:0">${p.n}</h3><div class="amt">${p.a} <small>${p.u}</small></div>${p.save?`<span class="save">${p.save}</span>`:''}<p>${p.d}</p><ul>${p.l.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn ${p.hot?'w':'p'}" data-pk="${p.n}" href="${wa}">Pilih paket</a></div>`).join('');
+
+  const nm = $('nama');
+  const setWa = () => { const who = nm.value.trim();
+    document.querySelectorAll('[data-pk]').forEach(a => a.href = wa + '?text=' + encodeURIComponent(`Halo, saya ${who ? who + ' ' : ''}ingin memesan ${a.dataset.pk} InvestKuy`)); };
+  nm.addEventListener('input', setWa); setWa();
+
+  const SI = [["Beranda", "#beranda", "Menu"], ["Tentang InvestKuy, founder dan co-founder", "#tentang", "Menu"], ["Layanan konsultasi", "#layanan", "Menu"], ["Paket Sapa, Rp150.000 per sesi Zoom", "#layanan", "Paket"], ["Paket Ngobrol, Rp300.000 untuk 3 sesi Zoom", "#layanan", "Paket"], ["Grup Komunitas InvestKuy", "https://bit.ly/GrupwhatsappInvestkuy", "Komunitas"], ["Finkuy Check, kalkulator gratis", "#alat", "Menu"], ["Sertifikasi", "#sertifikasi", "Menu"], ["WPPE-P, Wakil Perantara Pedagang Efek Pemasaran", "#sertifikasi", "Sertifikasi"], ["WPPE, Wakil Perantara Pedagang Efek", "#sertifikasi", "Sertifikasi"], ["WMI, Wakil Manajer Investasi", "#sertifikasi", "Sertifikasi"], ["CMM, Certified Money Manager", "#sertifikasi", "Sertifikasi"], ["CIMM, Certified Islamic Money Manager", "#sertifikasi", "Sertifikasi"], ["CIC, Certified Investment Consultant", "#sertifikasi", "Sertifikasi"], ["FAQ, pertanyaan yang sering muncul", "#faq", "Info"], ["Kebijakan privasi", "#privasi", "Info"], ["Kontak WhatsApp admin", "https://wa.me/6289519112002", "Kontak"], ["Cek kesehatan keuangan", "alat/index.html#kesehatan", "Kalkulator"], ["Dana darurat", "alat/index.html#darurat", "Kalkulator"], ["Asuransi jiwa", "alat/index.html#asuransi", "Kalkulator"], ["Anggaran bulanan", "alat/index.html#anggaran", "Kalkulator"], ["Laporan keuangan", "alat/index.html#kekayaan", "Kalkulator"], ["Tes profil risiko", "alat/index.html#risiko", "Kalkulator"], ["Dana pensiun", "alat/index.html#pensiun", "Kalkulator"], ["Dana pernikahan", "alat/index.html#nikah", "Kalkulator"], ["Dana ibadah haji", "alat/index.html#haji", "Kalkulator"], ["Dana beli rumah", "alat/index.html#rumah", "Kalkulator"], ["Dana beli kendaraan", "alat/index.html#kendaraan", "Kalkulator"], ["Dana pendidikan anak", "alat/index.html#pendidikan", "Kalkulator"], ["Ilustrasi investasi bulanan", "alat/index.html#investasi", "Kalkulator"], ["Target investasi bulanan", "alat/index.html#target", "Kalkulator"], ["CAGR", "alat/index.html#cagr", "Kalkulator"], ["Yield obligasi", "alat/index.html#obligasi", "Kalkulator"], ["Kupon SBN ritel", "alat/index.html#sbn", "Kalkulator"], ["Inflasi", "alat/index.html#inflasi", "Kalkulator"], ["Simulasi bunga tetap (flat)", "alat/index.html#flat", "Kalkulator"], ["Simulasi bunga efektif", "alat/index.html#efektif", "Kalkulator"], ["Simulasi bunga anuitas", "alat/index.html#anuitas", "Kalkulator"], ["Perbandingan bunga kredit", "alat/index.html#banding", "Kalkulator"], ["Simulasi KPR berdasarkan harga rumah", "alat/index.html#kpr", "Kalkulator"], ["Simulasi KPR berdasarkan anggaran", "alat/index.html#kprbudget", "Kalkulator"], ["Simulasi kredit mobil", "alat/index.html#mobil", "Kalkulator"]];
+  const q = $('q'), ql = $('qList'); let qi = -1;
+  const norm = x => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const qShow = () => {
+    const v = norm(q.value.trim()); qi = -1;
+    if (!v) { ql.hidden = true; q.setAttribute('aria-expanded','false'); return; }
+    const ws = v.split(/\s+/), hit = SI.filter(([t,,c]) => ws.every(w => norm(t + ' ' + c).includes(w))).slice(0, 8);
+    ql.innerHTML = hit.length ? hit.map(([t,h,c]) => `<a role="option" href="${h}"><span>${t}</span><small>${c}</small></a>`).join('') : '<p>Tidak ditemukan. Coba kata lain, misalnya "pensiun" atau "WPPE".</p>';
+    ql.hidden = false; q.setAttribute('aria-expanded','true');
+  };
+  const qClose = () => { ql.hidden = true; q.setAttribute('aria-expanded','false'); };
+  q.addEventListener('input', qShow); q.addEventListener('focus', qShow);
+  q.addEventListener('keydown', e => {
+    const as = [...ql.querySelectorAll('a')];
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { if (!as.length) return; e.preventDefault(); qi = (qi + (e.key === 'ArrowDown' ? 1 : -1) + as.length) % as.length; as.forEach((a,i) => a.classList.toggle('on', i === qi)); as[qi].scrollIntoView({ block:'nearest' }); }
+    else if (e.key === 'Enter') { const a = as[qi < 0 ? 0 : qi]; if (a) { e.preventDefault(); a.click(); } }
+    else if (e.key === 'Escape') { qClose(); q.blur(); }
+  });
+  ql.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; if (a.getAttribute('href') === '#privasi') $('privasi').open = true; qClose(); q.value = ''; });
+  document.addEventListener('click', e => { if (!e.target.closest('.srch')) qClose(); });
+  const pd = $('promo');
+  const closePromo = () => pd.open && pd.close();
+  pd.querySelector('.x').addEventListener('click', closePromo);
+  $('promoMore').addEventListener('click', closePromo);
+  pd.addEventListener('click', e => { if (e.target === pd) closePromo(); });
+  $('promoWa').addEventListener('click', () => { const who = nm.value.trim(); $('promoWa').href = wa + '?text=' + encodeURIComponent(`Halo, saya ${who ? who + ' ' : ''}ingin memesan Paket Ngobrol InvestKuy`); closePromo(); });
+  let seen = false; try { seen = sessionStorage.getItem('ikPromo') === '1'; } catch (e) {}
+  if (!seen) setTimeout(() => { if (pd.showModal && !pd.open) { pd.showModal(); try { sessionStorage.setItem('ikPromo','1'); } catch (e) {} } }, 12000);
+
+  const pd2 = $('promo2');
+  const close2 = () => pd2.open && pd2.close();
+  pd2.querySelector('.x').addEventListener('click', close2); $('promo2No').addEventListener('click', close2); $('promo2Go').addEventListener('click', close2);
+  pd2.addEventListener('click', e => { if (e.target === pd2) close2(); });
+  let seen2 = false; try { seen2 = sessionStorage.getItem('ikPromo2') === '1'; } catch (e) {}
+  const show2 = () => { if (!pd2.showModal || pd2.open) return; if (document.querySelector('dialog[open]')) { setTimeout(show2, 5000); return; } pd2.showModal(); try { sessionStorage.setItem('ikPromo2','1'); } catch (e) {} };
+  if (!seen2) setTimeout(show2, 100000);
+
+  const CG = [
+    ['Sertifikasi profesi pasar modal','Persiapan ujian lisensi untuk berkarier di perusahaan efek dan manajer investasi yang diawasi OJK.',[
+      ['WPPE-P','Wakil Perantara Pedagang Efek Pemasaran','Untuk tenaga pemasaran perusahaan efek: memperkenalkan produk pasar modal dan membantu pembukaan rekening investor.',[['Umum','Rp3.500.000'],['Mahasiswa & dosen','Rp2.500.000']]],
+      ['WPPE','Wakil Perantara Pedagang Efek','Untuk broker dan sales yang melakukan transaksi efek atas nama nasabah di perusahaan sekuritas.',[['Umum','Rp5.000.000'],['Mahasiswa & dosen','Rp3.500.000']]],
+      ['WMI','Wakil Manajer Investasi','Untuk profesional yang mengelola portofolio efek, seperti reksa dana, di perusahaan manajer investasi.',[['Umum','Rp5.000.000'],['Mahasiswa & dosen','Rp4.000.000']]]]],
+    ['Sertifikasi perencanaan keuangan','Ujian sertifikasi profesi keuangan dari IARFC Indonesia untuk kamu yang ingin mendampingi klien mengelola keuangan dan investasi.',[
+      ['CMM','Certified Money Manager','Kompetensi mengelola keuangan pribadi dan keluarga: arus kas, utang, dana darurat, dan perencanaan tujuan.',[['Ujian + pelatihan','Rp1.000.000']]],
+      ['CIMM','Certified Islamic Money Manager','Kompetensi mengelola keuangan pribadi dan keluarga dengan prinsip syariah.',[['Ujian + pelatihan','Rp1.000.000']]],
+      ['CIC','Certified Investment Consultant','Kompetensi memberi konsultasi produk investasi, analisis imbal hasil, dan kalkulasi keuangan untuk klien.',[['Ujian + pelatihan','Rp1.800.000']]]]]
+  ];
+  $('certs').innerHTML = CG.map(([g,gd,list]) => `<div class="cg"><h3>${g}</h3><p>${gd}</p><div class="g3">${list.map(([c,n,d,pr]) => `<div class="card cert"><div class="code">${c}</div><b>${n}</b><p>${d}</p><div class="pr">${pr.map(([k,v],i) => { const sv = i ? (+pr[0][1].replace(/\D/g,'')) - (+v.replace(/\D/g,'')) : 0; return `<div${i?' class="alt"':''}><small>${k}${sv>0?`<em>Hemat Rp${sv.toLocaleString('id-ID')}</em>`:''}</small><strong>${v}</strong></div>`; }).join('')}</div><a class="btn p" href="https://wa.me/6289519112002?text=${encodeURIComponent('Halo, saya ingin info program sertifikasi ' + c + ' di InvestKuy')}">Daftar ${c}</a></div>`).join('')}</div></div>`).join('');
+
+  $('why').innerHTML = [
+    ['shield','Etis dan transparan','Tidak ada titipan produk. Rekomendasi murni untuk kepentinganmu.'],
+    ['heart','Tanpa menghakimi','Apa pun kondisimu sekarang, kita mulai dari situ.'],
+    ['user','Personal','Rencana disesuaikan dengan hidup, keluarga, dan tujuanmu.'],
+    ['steps','Realistis','Langkah kecil yang bisa dijalankan, bukan teori yang muluk.']
+  ].map(([i,t,d]) => `<div class="card">${ic(i)}<h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  const M = {"Cek kesehatan keuangan": "kesehatan", "Anggaran bulanan": "anggaran", "Simulasi KPR berdasarkan harga rumah": "kpr", "Dana pensiun": "pensiun", "Ilustrasi investasi bulanan": "investasi", "Tes profil risiko": "risiko"};
+  $('tools').innerHTML = [
+    ['pulse','Cek kesehatan keuangan','Nilai rasio tabungan, utang, dan dana darurat dalam dua menit.',1],
+    ['scale','Tes profil risiko','Kenali tipe investor yang sesuai denganmu sebelum mulai berinvestasi.',1],
+    ['wallet','Anggaran bulanan','Bagi pemasukan ke kebutuhan, keinginan, dan tabungan.'],
+    ['home','Simulasi KPR berdasarkan harga rumah','Perkirakan cicilan rumah dan uang muka.'],
+    ['sun','Dana pensiun','Hitung target dana untuk hari tua.'],
+    ['chart','Ilustrasi investasi bulanan','Lihat pertumbuhan setoran rutin dengan bunga majemuk.']
+  ].map(([i,t,d,h]) => `<a class="card tool${h?' hl':''}" href="alat/index.html#${M[t]}">${h?'<span class="badge">★ Wajib dicoba</span>':''}${ic(i)}<div><h3>${t}</h3><p>${d}</p><span class="go">${h?'Cek sekarang, gratis':'Cek sekarang'} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>`).join('');
+
+  const art = {
+    c:'<rect width="320" height="140" fill="#8fbaff"/><circle cx="40" cy="20" r="60" fill="#fff" opacity=".08"/><circle cx="300" cy="130" r="70" fill="#0a2a63" opacity=".18"/><g><rect x="38" y="38" width="70" height="26" rx="13" fill="#fff"/><path d="M50 64l-6 8 14-8z" fill="#fff"/><rect x="50" y="47" width="44" height="4" rx="2" fill="#1155d4" opacity=".6"/><rect x="50" y="54" width="28" height="4" rx="2" fill="#1155d4" opacity=".4"/></g><g><rect x="212" y="68" width="72" height="26" rx="13" fill="#e3efff"/><path d="M272 94l8 8-16-8z" fill="#e3efff"/><rect x="224" y="77" width="46" height="4" rx="2" fill="#0a2a63" opacity=".5"/><rect x="224" y="84" width="30" height="4" rx="2" fill="#0a2a63" opacity=".35"/></g><g transform="translate(124 34) scale(3)"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 8.6c.2-.5.5-.6.8-.6h.5l.9 2-.6.8c.5 1 1.3 1.8 2.3 2.3l.8-.6 2 .9v.5c0 .3-.2.7-.6.9-.6.3-1.5.3-2.6-.2a8 8 0 0 1-3.7-3.7c-.5-1-.5-1.9-.2-2.4z" fill="#1155d4"/></g>'
+  };
+  document.querySelectorAll('[data-priv]').forEach(a => a.addEventListener('click', () => { $('privasi').open = true; }));
+  if (location.hash === '#privasi') $('privasi').open = true;
+  $('progs').innerHTML = [
+    ['c','Komunitas InvestKuy','Ruang berbagi dan belajar bersama sesama investor pemula.']
+  ].map(([k,t,d]) => `<div class="card prog"><div class="th"><svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k]}</svg></div><div class="b"><h3>${t}</h3><p>${d}</p><a class="btn p" style="margin-top:16px" href="https://bit.ly/GrupwhatsappInvestkuy">Gabung Komunitas InvestKuy</a></div></div>`).join('');
+}
+</script>
+</body>
+</html>
