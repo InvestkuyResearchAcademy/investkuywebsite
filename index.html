@@ -220,7 +220,8 @@ nav>.btn{min-height:42px;font-size:15px}
 .extra p{color:var(--mute);font-size:15px;margin:0 auto 10px}
 .extra a{font-weight:700;color:var(--blue2)}
 .cg{margin-bottom:28px}.cg>h3{font-size:22px;margin-bottom:4px}.cg>p{color:var(--mute);margin-bottom:16px}
-.cert{display:flex;flex-direction:column;gap:8px}
+.cert{display:flex;flex-direction:column;gap:8px;position:relative}
+.cert.pop1{border:2px solid var(--sun);box-shadow:0 18px 40px -22px rgba(242,182,48,.9)}
 .cert .code{font-size:34px;font-weight:800;line-height:1;color:var(--blue2)}
 .cert b{font-size:16px}
 .cert p{flex:1}
@@ -809,7 +810,7 @@ footer .copy,.copy{margin-top:32px;padding-top:18px;border-top:1px solid #1f3d75
       ['CIMM','Certified Islamic Money Manager','Kompetensi mengelola keuangan pribadi dan keluarga dengan prinsip syariah.',[['Ujian + pelatihan','Rp1.000.000']]],
       ['CIC','Certified Investment Consultant','Kompetensi memberi konsultasi produk investasi, analisis imbal hasil, dan kalkulasi keuangan untuk klien.',[['Ujian + pelatihan','Rp1.800.000']]]]]
   ];
-  $('certs').innerHTML = CG.map(([g,gd,list]) => `<div class="cg"><h3>${g}</h3><p>${gd}</p><div class="g3">${list.map(([c,n,d,pr]) => `<div class="card cert"><div class="code">${c}</div><b>${n}</b><p>${d}</p><div class="pr">${pr.map(([k,v],i) => { const sv = i ? (+pr[0][1].replace(/\D/g,'')) - (+v.replace(/\D/g,'')) : 0; return `<div${i?' class="alt"':''}><small>${k}${sv>0?`<em>Hemat Rp${sv.toLocaleString('id-ID')}</em>`:''}</small><strong>${v}</strong></div>`; }).join('')}</div><a class="btn p" href="https://wa.me/6289519112002?text=${encodeURIComponent('Halo, saya ingin info program sertifikasi ' + c + ' di InvestKuy')}">Daftar ${c}</a></div>`).join('')}</div></div>`).join('');
+  $('certs').innerHTML = CG.map(([g,gd,list]) => `<div class="cg"><h3>${g}</h3><p>${gd}</p><div class="g3">${list.map(([c,n,d,pr]) => `<div class="card cert${c==='WPPE'?' pop1':''}">${c==='WPPE'?'<span class="badge">★ Sering diambil</span>':''}<div class="code">${c}</div><b>${n}</b><p>${d}</p><div class="pr">${pr.map(([k,v],i) => { const sv = i ? (+pr[0][1].replace(/\D/g,'')) - (+v.replace(/\D/g,'')) : 0; return `<div${i?' class="alt"':''}><small>${k}${sv>0?`<em>Hemat Rp${sv.toLocaleString('id-ID')}</em>`:''}</small><strong>${v}</strong></div>`; }).join('')}</div><a class="btn p" href="https://wa.me/6289519112002?text=${encodeURIComponent('Halo, saya ingin info program sertifikasi ' + c + ' di InvestKuy')}">Daftar ${c}</a></div>`).join('')}</div></div>`).join('');
 
   $('why').innerHTML = [
     ['shield','Etis dan transparan','Tidak ada titipan produk. Rekomendasi murni untuk kepentinganmu.'],
