@@ -513,7 +513,8 @@ footer a{color:#f2f7ff}
     const nt = [...res.querySelectorAll('.note')]; if (nt.length) { head('Catatan'); nt.forEach(n => para(txt(n), 10.5, [74,90,114], 'normal', 4)); }
     y += 8; room(70); doc.setFillColor(27,77,146); doc.roundedRect(X, y, CW, 58, 8, 8, 'F');
     doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(255,255,255); doc.text('Ingin hasil hitunganmu dibahas bersama InvestKuy?', X+16, y+24);
-    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(219,232,255); doc.text('Chat admin di WhatsApp 0895-1911-2002 (wa.me/6289519112002)', X+16, y+42);
+    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(219,232,255); doc.text('Chat admin di WhatsApp 0895-1911-2002', X+16, y+42); doc.setDrawColor(219,232,255); doc.setLineWidth(.6); doc.line(X+16, y+44, X+16+doc.getTextWidth('Chat admin di WhatsApp 0895-1911-2002'), y+44); doc.setLineWidth(1);
+    doc.link(X, y, CW, 58, { url: 'https://wa.me/6289519112002?text=' + encodeURIComponent('Halo, saya ingin konsultasi hasil kalkulator ' + t.n + ' InvestKuy') });
     const n = doc.getNumberOfPages();
     for (let i = 1; i <= n; i++) { doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(120,132,150);
       doc.text(lat('Hasil ini adalah perkiraan untuk edukasi, bukan jaminan hasil atau nasihat keuangan pribadi.'), X, H - 40);
