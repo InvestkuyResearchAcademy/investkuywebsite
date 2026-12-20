@@ -59,6 +59,13 @@ p{margin:0 0 1em;max-width:64ch}
 .spk .kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 22px;padding:0;list-style:none}
 .spk .kinds li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12);font-weight:700;font-size:14px}
 .spk .kinds svg{width:18px;height:18px;stroke:#f2b630;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spk .kinds li{animation:spkOn 6s ease-in-out infinite;transition:none}
+.spk .kinds li:nth-child(2){animation-delay:0s}.spk .kinds li:nth-child(3){animation-delay:-4s}.spk .kinds li:nth-child(1){animation-delay:-2s}
+@keyframes spkOn{0%,30%{background:#f2b630;color:#0a1a33;transform:scale(1.08);box-shadow:0 6px 18px rgba(0,0,0,.25)}36%,100%{background:rgba(255,255,255,.12);color:#fff;transform:none;box-shadow:none}}
+.spk .kinds li svg{animation:spkIc 6s ease-in-out infinite}
+.spk .kinds li:nth-child(2) svg{animation-delay:0s}.spk .kinds li:nth-child(3) svg{animation-delay:-4s}.spk .kinds li:nth-child(1) svg{animation-delay:-2s}
+@keyframes spkIc{0%,30%{stroke:#0a1a33}36%,100%{stroke:#f2b630}}
+@media (prefers-reduced-motion:reduce){.spk .kinds li,.spk .kinds li svg{animation:none}}
 a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .note{font-size:13px;color:var(--mute)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
