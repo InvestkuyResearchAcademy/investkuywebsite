@@ -290,10 +290,11 @@ footer a{color:#f2f7ff}
       const sub = it.reduce((a, r) => a + r[1], 0), buf = sub * v.wBuf/100; if (buf > 0) it.push(['Dana cadangan ('+pct(v.wBuf)+')', buf]);
       const now = sub + buf, need = now * k, haveF = fv(v.wH, ret, y), fam = Math.min(v.wFam, need), gap = Math.max(0, need - haveF - fam), pm = pmtSave(gap, ret, y * 12);
       const mx = Math.max(...it.map(r => r[1] * k), 1), per = v.wG ? now / v.wG : 0;
+      T.find(x => x.id === 'nikah').tbl = { y, rows: it.map(r => [r[0].startsWith('Katering') ? `Katering (${v.wG.toLocaleString('id-ID')} tamu x ${rp(v.wCat)})` : r[0], r[1], r[1] * k]), tot: [now, need] };
       const pts = []; for (let t = 0; t <= y; t++) { const n = t * 12, m = mr(ret); pts.push({ t, a: now * (1 + inf) ** t, b: v.wH * (1 + ret) ** t + (t === y ? fam : 0) + (m ? pm * ((1 + m) ** n - 1) / m : pm * n) }); }
       const ins = y < 1 ? 'tabungan berjangka, deposito, atau reksa dana pasar uang' : y <= 3 ? 'reksa dana pasar uang, deposito, atau SBN/sukuk ritel' : 'reksa dana pendapatan tetap atau campuran, dengan porsi aman yang ditambah mendekati hari H';
       return kpi([['Total biaya hari ini', sh(now)], [y ? 'Total biaya '+y+' tahun lagi' : 'Total biaya', sh(need)], ['Tabungan per bulan', gap ? (y ? rp(pm) : 'Kurang '+sh(gap)) : 'Sudah cukup', 1]]) +
-        `<h3>Rincian biaya saat menikah</h3>` + bars(it.map(r => ({ l:r[0], p:[[r[1]*k, B]], v:sh(r[1]*k) })), mx) +
+        `<h3>Rincian biaya saat menikah</h3><div class="skp">` + bars(it.map(r => ({ l:r[0], p:[[r[1]*k, B]], v:sh(r[1]*k) })), mx) + '</div>' +
         `<h3 style="margin-top:20px">Sumber dana</h3>` + bars([{ l:'Target biaya', p:[[need,D]], v:sh(need) }, { l:'Tabungan yang ada nanti', p:[[haveF,B]], v:sh(haveF) }, { l:'Bantuan keluarga', p:[[fam,M]], v:sh(fam) }, { l:'Kekurangan yang perlu ditabung', p:[[gap,S]], v:sh(gap) }]) +
         (y && gap ? `<h3 style="margin-top:20px">Perjalanan dana menuju hari H</h3>` + lineChart(pts, [['a',M,'Target biaya (naik tiap tahun)'],['b',B,'Dana terkumpul']]) : '') +
         note(`Biaya rata-rata sekitar ${sh(per)} per tamu (harga hari ini). Biaya diasumsikan naik ${pct(inf*100)} per tahun dan tabungan tumbuh ${pct(ret*100)} per tahun.${gap && y ? ` Total setoran selama ${y} tahun sekitar ${sh(pm*y*12)}.` : ''}`) +
@@ -473,6 +474,17 @@ footer a{color:#f2f7ff}
       doc.setFont('helvetica','bold'); doc.setTextColor(hl ? 13 : 10, hl ? 71 : 26, hl ? 179 : 51); doc.text(V, X + CW, y, { align:'right' });
       doc.setDrawColor(220,230,245); doc.line(X, y + h - 12, X + CW, y + h - 12); y += h;
     };
+    const costTable = tb => {
+      head('Rincian biaya'); const c1 = X + CW*0.70, c2 = X + CW, hd2 = tb.y ? `Saat menikah (${tb.y} th lagi)` : 'Saat menikah';
+      room(26); doc.setFillColor(27,77,146); doc.roundedRect(X-6, y-14, CW+12, 24, 5, 5, 'F'); doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(255,255,255);
+      doc.text('Pos biaya', X, y+2); doc.text('Harga hari ini', c1, y+2, { align:'right' }); doc.text(lat(hd2), c2, y+2, { align:'right' }); y += 26;
+      const line = (l, a, b, bold) => { doc.setFontSize(10.5); doc.setFont('helvetica','normal'); const L = doc.splitTextToSize(lat(l), CW*0.44), h = L.length*14 + 8; room(h);
+        if (bold) { doc.setFillColor(227,239,255); doc.roundedRect(X-6, y-13, CW+12, h, 5, 5, 'F'); }
+        doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setTextColor(bold ? 10 : 74, bold ? 26 : 90, bold ? 51 : 114); doc.text(L, X, y);
+        doc.setFont('helvetica','bold'); doc.setTextColor(10,26,51); doc.text(lat(rp(a)), c1, y, { align:'right' }); doc.setTextColor(13,71,179); doc.text(lat(rp(b)), c2, y, { align:'right' });
+        if (!bold) { doc.setDrawColor(220,230,245); doc.line(X, y + h - 12, X + CW, y + h - 12); } y += h; };
+      tb.rows.forEach(r => line(r[0], r[1], r[2])); line('Total biaya', tb.tot[0], tb.tot[1], 1); y += 4;
+    };
     doc.setFillColor(27,77,146); doc.rect(0, 0, W, 96, 'F');
     if (logoData) doc.addImage(logoData, 'PNG', X, 30, 120, 36); else { doc.setFont('helvetica','bold'); doc.setFontSize(24); doc.setTextColor(255,255,255); doc.text('InvestKuy', X, 58); }
     const now = new Date(), tgl = now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
@@ -487,14 +499,16 @@ footer a{color:#f2f7ff}
     } else if (who) { doc.setFillColor(227,239,255); doc.roundedRect(X, y-4, CW, 36, 8, 8, 'F'); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,90,114); doc.text('Disiapkan untuk', X+14, y+17); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(13,71,179); doc.text(lat(who).slice(0,60), X+110, y+18); y += 46; }
     head('Data yang kamu isi');
     if (t.quiz) Q.forEach(([q,o],i) => { const c = document.querySelector(`input[name=q${i}]:checked`); pair(`${i+1}. ${q}`, c ? o[c.value-1] : '-'); });
-    else t.f.forEach(x => x.hd ? head(x.hd) : pair(x.l, fmtIn(x, $(x.id))));
+    else { let skip = false; t.f.forEach(x => {
+      if (x.hd) { skip = !!(t.tbl && /^Rincian biaya/.test(x.hd)); if (skip) costTable(t.tbl); else head(x.hd); return; }
+      if (!skip) pair(x.l, fmtIn(x, $(x.id))); }); }
     head('Hasil');
     const res = $('res-'+t.id), vd = res.querySelector('.verdict');
     if (vd) para(txt(vd.querySelector('b')) + '. ' + txt(vd).slice(txt(vd.querySelector('b')).length), 12, [10,26,51], 'bold', 6);
     res.querySelectorAll('.kpi > div').forEach(d => pair(txt(d.querySelector('small')), txt(d.querySelector('strong')), d.classList.contains('hl')));
     res.querySelectorAll(':scope > p:not(.note)').forEach(p => para(txt(p), 11, [10,26,51], 'normal', 4));
     if (t.quiz) { const ch = [...res.querySelectorAll('.chips span')].map(txt).join(', '); if (ch) pair('Instrumen yang umumnya sesuai', ch); }
-    const rows = res.querySelectorAll('.row'); if (rows.length) { head(t.quiz ? 'Rentang skor' : 'Rincian'); rows.forEach(r => pair(txt(r.querySelector('span')), txt(r.querySelector('.v')))); }
+    const rows = [...res.querySelectorAll('.row')].filter(r => !r.closest('.skp')); if (rows.length) { head(t.quiz ? 'Rentang skor' : t.tbl ? 'Perhitungan kebutuhan dana' : 'Rincian'); rows.forEach(r => pair(txt(r.querySelector('span')), txt(r.querySelector('.v')))); }
     const ck = res.querySelectorAll('.chk > div'); if (ck.length) { head('Indikator'); ck.forEach(c => pair(txt(c.querySelector('span b')) + ' (' + txt(c.querySelector('small')) + ')', txt(c.querySelector('b.s')))); }
     const nt = [...res.querySelectorAll('.note')]; if (nt.length) { head('Catatan'); nt.forEach(n => para(txt(n), 10.5, [74,90,114], 'normal', 4)); }
     y += 8; room(70); doc.setFillColor(27,77,146); doc.roundedRect(X, y, CW, 58, 8, 8, 'F');
