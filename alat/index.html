@@ -68,6 +68,7 @@ body.tool #hub{display:none}body.tool #view{display:block}body.tool .intro .sear
 .in span{color:var(--mute);font-size:15px;white-space:nowrap}
 .in input,.in select{flex:1;border:0;background:transparent;color:var(--ink);font:16px "Plus Jakarta Sans",system-ui,sans-serif;min-height:48px;padding:0 8px;width:100%;outline:0}
 .hint{font-size:13px;color:var(--mute);margin-top:4px}
+.fh{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:22px 0 10px;padding-top:16px;border-top:1px dashed var(--line)}.fh:first-child{margin-top:0;padding-top:0;border-top:0}
 .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
 .kpi div{background:var(--soft);border-radius:16px;padding:14px 16px}
 .kpi small{display:block;color:var(--mute);font-size:14px}
@@ -207,6 +208,7 @@ footer a{color:#f2f7ff}
   const Mo = (id,l,v,h) => ({id,l,u:'bulan',v,h,step:1});
   const N = (id,l,v,h,u) => ({id,l,u:u||'',v,h,step:1});
   const Sel = (id,l,o,v) => ({id,l,sel:o,v});
+  const Hd = t => ({hd:t});
 
   const CAT = {
     aman:['Keamanan keuangan','Fondasi sebelum berinvestasi: arus kas, dana darurat, proteksi, dan profil risiko.'],
@@ -275,9 +277,25 @@ footer a{color:#f2f7ff}
       return kpi([['Biaya hidup bulanan saat pensiun', sh(exp)], ['Dana dibutuhkan di usia '+ret, sh(need)], ['Setoran per bulan', rp(pm), 1]]) +
         bars([{ l:'Target dana', p:[[need,D]], v:sh(need) }, { l:'Dana yang ada nanti', p:[[have,B]], v:sh(have) }, { l:'Kekurangan', p:[[gap,S]], v:sh(gap) }]) +
         note(`${y} tahun menabung, ${yr} tahun masa pensiun. Belum memperhitungkan JHT, BPJS Ketenagakerjaan, atau pensiun dari kantor.`); } },
-  { id:'nikah', cat:'tujuan', ic:'ring', n:'Dana pernikahan', d:'Persiapan biaya lamaran, akad, dan resepsi.',
-    f:[R('wC','Perkiraan biaya pernikahan hari ini',80000000), Y('wY','Rencana menikah dalam',2), R('wH','Dana yang sudah ada',10000000), P('wI','Kenaikan biaya per tahun',5), P('wR','Imbal hasil investasi per tahun',5,'Untuk jangka pendek, pilih instrumen rendah risiko.')],
-    c:v => goal(v.wC, v.wY, v.wI/100, v.wH, v.wR/100) },
+  { id:'nikah', cat:'tujuan', ic:'ring', n:'Dana pernikahan', d:'Rinci biaya lamaran, akad, dan resepsi, lalu hitung tabungan per bulan agar dana siap tepat waktu.',
+    f:[Hd('Rencana'), Y('wY','Rencana menikah dalam',2), N('wG','Jumlah tamu undangan',300,'Hitung per orang yang datang, bukan per undangan.','orang'),
+       Hd('Rincian biaya (harga hari ini)'), R('wCat','Katering per tamu',75000,'Harga per porsi atau per pax.'), R('wVen','Gedung dan dekorasi',25000000), R('wLam','Lamaran dan seserahan',10000000), R('wMah','Mahar dan cincin',10000000), R('wBus','Busana dan rias',8000000), R('wDok','Foto dan video',7000000), R('wUnd','Undangan dan suvenir',5000000), R('wHib','MC, hiburan, dan perlengkapan',4000000), R('wAdm','Administrasi KUA/catatan sipil',1000000), R('wMad','Bulan madu',10000000,'Isi 0 jika tidak direncanakan.'), P('wBuf','Dana cadangan',10,'Untuk biaya tak terduga, dihitung dari total rincian.'),
+       Hd('Sumber dana'), R('wH','Tabungan yang sudah ada',10000000), R('wFam','Perkiraan bantuan keluarga',20000000,'Isi 0 jika ditanggung sendiri.'), P('wI','Kenaikan biaya per tahun',5), P('wR','Imbal hasil investasi per tahun',5,'Untuk jangka pendek, pilih instrumen rendah risiko.')],
+    c:v => {
+      const y = Math.max(0, Math.round(v.wY)), inf = v.wI/100, ret = v.wR/100, k = (1 + inf) ** y;
+      const it = [['Katering ('+v.wG.toLocaleString('id-ID')+' tamu)', v.wG * v.wCat], ['Gedung dan dekorasi', v.wVen], ['Lamaran dan seserahan', v.wLam], ['Mahar dan cincin', v.wMah], ['Busana dan rias', v.wBus], ['Foto dan video', v.wDok], ['Undangan dan suvenir', v.wUnd], ['MC, hiburan, dan perlengkapan', v.wHib], ['Administrasi', v.wAdm], ['Bulan madu', v.wMad]].filter(r => r[1] > 0);
+      const sub = it.reduce((a, r) => a + r[1], 0), buf = sub * v.wBuf/100; if (buf > 0) it.push(['Dana cadangan ('+pct(v.wBuf)+')', buf]);
+      const now = sub + buf, need = now * k, haveF = fv(v.wH, ret, y), fam = Math.min(v.wFam, need), gap = Math.max(0, need - haveF - fam), pm = pmtSave(gap, ret, y * 12);
+      const mx = Math.max(...it.map(r => r[1] * k), 1), per = v.wG ? now / v.wG : 0;
+      const pts = []; for (let t = 0; t <= y; t++) { const n = t * 12, m = mr(ret); pts.push({ t, a: now * (1 + inf) ** t, b: v.wH * (1 + ret) ** t + (t === y ? fam : 0) + (m ? pm * ((1 + m) ** n - 1) / m : pm * n) }); }
+      const ins = y < 1 ? 'tabungan berjangka, deposito, atau reksa dana pasar uang' : y <= 3 ? 'reksa dana pasar uang, deposito, atau SBN/sukuk ritel' : 'reksa dana pendapatan tetap atau campuran, dengan porsi aman yang ditambah mendekati hari H';
+      return kpi([['Total biaya hari ini', sh(now)], [y ? 'Total biaya '+y+' tahun lagi' : 'Total biaya', sh(need)], ['Tabungan per bulan', gap ? (y ? rp(pm) : 'Kurang '+sh(gap)) : 'Sudah cukup', 1]]) +
+        `<h3>Rincian biaya saat menikah</h3>` + bars(it.map(r => ({ l:r[0], p:[[r[1]*k, B]], v:sh(r[1]*k) })), mx) +
+        `<h3 style="margin-top:20px">Sumber dana</h3>` + bars([{ l:'Target biaya', p:[[need,D]], v:sh(need) }, { l:'Tabungan yang ada nanti', p:[[haveF,B]], v:sh(haveF) }, { l:'Bantuan keluarga', p:[[fam,M]], v:sh(fam) }, { l:'Kekurangan yang perlu ditabung', p:[[gap,S]], v:sh(gap) }]) +
+        (y && gap ? `<h3 style="margin-top:20px">Perjalanan dana menuju hari H</h3>` + lineChart(pts, [['a',M,'Target biaya (naik tiap tahun)'],['b',B,'Dana terkumpul']]) : '') +
+        note(`Biaya rata-rata sekitar ${sh(per)} per tamu (harga hari ini). Biaya diasumsikan naik ${pct(inf*100)} per tahun dan tabungan tumbuh ${pct(ret*100)} per tahun.${gap && y ? ` Total setoran selama ${y} tahun sekitar ${sh(pm*y*12)}.` : ''}`) +
+        note(`Untuk jangka ${y < 1 ? 'kurang dari setahun' : y + ' tahun'}, dana pernikahan umumnya ditempatkan di ${ins}. Pisahkan rekening dana nikah dari rekening harian, dan siapkan juga dana awal rumah tangga setelah menikah.`);
+    } },
   { id:'haji', cat:'tujuan', ic:'moon', n:'Dana ibadah haji', d:'Persiapan biaya haji atau umrah sesuai rencana keberangkatan.',
     f:[R('hjC','Biaya per orang hari ini',55000000,'Angka awal hanya contoh. Cek biaya resmi terbaru di Kementerian Agama atau biro perjalanan.'), N('hjP','Jumlah orang',1,'','orang'), Y('hjY','Rencana mendaftar atau berangkat dalam',5), R('hjH','Dana yang sudah ada',5000000), P('hjI','Kenaikan biaya per tahun',5), P('hjR','Imbal hasil investasi per tahun',6,'Pilih instrumen syariah bila diperlukan.')],
     c:v => goal(v.hjC * Math.max(1, v.hjP), v.hjY, v.hjI/100, v.hjH, v.hjR/100) },
@@ -380,6 +398,7 @@ footer a{color:#f2f7ff}
   });
 
   const field = x => {
+    if (x.hd) return `<div class="fh">${x.hd}</div>`;
     if (x.sel) return `<div class="f"><label for="${x.id}">${x.l}</label><div class="in"><select id="${x.id}">${x.sel.map(([v,l]) => `<option value="${v}"${v===x.v?' selected':''}>${l}</option>`).join('')}</select></div></div>`;
     const pre = x.u === 'rp' ? 'Rp' : '', post = x.u === 'rp' ? '' : x.u, step = x.u === 'rp' ? (x.v >= 1e8 ? 1000000 : x.v >= 1e6 ? 100000 : 10000) : (x.step || 1);
     return `<div class="f"><label for="${x.id}">${x.l}</label><div class="in">${pre?`<span>${pre}</span>`:''}<input id="${x.id}" type="number" min="0" step="${step}" value="${x.v}" inputmode="decimal">${post?`<span>${post}</span>`:''}</div>${x.h?`<div class="hint">${x.h}</div>`:''}</div>`;
@@ -414,7 +433,7 @@ footer a{color:#f2f7ff}
       note('Skor: A = 1, B = 2, C = 3, D = 4. Hasil ini gambaran awal untuk edukasi, bukan rekomendasi membeli produk tertentu.');
   };
   const run = t => {
-    const v = {}; (t.f || []).forEach(x => { const e = $(x.id); v[x.id] = x.sel ? e.value : Math.max(0, +e.value || 0); });
+    const v = {}; (t.f || []).filter(x => !x.hd).forEach(x => { const e = $(x.id); v[x.id] = x.sel ? e.value : Math.max(0, +e.value || 0); });
     try { $('res-'+t.id).innerHTML = t.c(v); } catch (e) { $('res-'+t.id).textContent = 'Periksa kembali angka yang diisi.'; }
   };
   T.forEach(t => { const el = $('tl-'+t.id); el.addEventListener('input', () => run(t)); el.addEventListener('change', () => run(t)); });
@@ -459,7 +478,7 @@ footer a{color:#f2f7ff}
     if (who) { doc.setFillColor(227,239,255); doc.roundedRect(X, y-4, CW, 36, 8, 8, 'F'); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,90,114); doc.text('Disiapkan untuk', X+14, y+17); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(13,71,179); doc.text(lat(who).slice(0,60), X+110, y+18); y += 46; }
     head('Data yang kamu isi');
     if (t.quiz) Q.forEach(([q,o],i) => { const c = document.querySelector(`input[name=q${i}]:checked`); pair(`${i+1}. ${q}`, c ? o[c.value-1] : '-'); });
-    else t.f.forEach(x => pair(x.l, fmtIn(x, $(x.id))));
+    else t.f.forEach(x => x.hd ? head(x.hd) : pair(x.l, fmtIn(x, $(x.id))));
     head('Hasil');
     const res = $('res-'+t.id), vd = res.querySelector('.verdict');
     if (vd) para(txt(vd.querySelector('b')) + '. ' + txt(vd).slice(txt(vd.querySelector('b')).length), 12, [10,26,51], 'bold', 6);
