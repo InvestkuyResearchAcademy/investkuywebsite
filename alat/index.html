@@ -102,6 +102,8 @@ body.tool #hub{display:none}body.tool #view{display:block}body.tool .intro .sear
 .nmf{max-width:420px;margin-top:6px}
 .nmf label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 .nmf .in{background:var(--panel)}
+.nm2{max-width:720px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.nm2[hidden],.nmf[hidden]{display:none}
+@media(max-width:600px){.nm2{grid-template-columns:1fr}}
 .dl{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
 .dl button{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer}
 .dl button:disabled{opacity:.6;cursor:wait}
@@ -147,7 +149,8 @@ footer a{color:#f2f7ff}
     <div class="crumb" id="vCat"></div>
     <h2 id="vName"></h2>
     <p id="vDesc" style="color:var(--mute)"></p>
-    <div class="nmf"><label for="nmCalc">Nama kamu</label><div class="in"><input id="nmCalc" type="text" autocomplete="name" placeholder="Nama akan tercantum di PDF hasil" maxlength="60"></div></div>
+    <div class="nmf" id="nmOne"><label for="nmCalc">Nama kamu</label><div class="in"><input id="nmCalc" type="text" autocomplete="name" placeholder="Nama akan tercantum di PDF hasil" maxlength="60"></div></div>
+    <div class="nmf nm2" id="nmTwo" hidden><div><label for="nmPria">Nama calon pengantin pria</label><div class="in"><input id="nmPria" type="text" autocomplete="off" placeholder="Tercantum di PDF hasil" maxlength="50"></div></div><div><label for="nmWanita">Nama calon pengantin wanita</label><div class="in"><input id="nmWanita" type="text" autocomplete="off" placeholder="Tercantum di PDF hasil" maxlength="50"></div></div></div>
     <div id="tools"></div>
     <div class="dl"><button type="button" id="dlBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Unduh hasil (PDF)</button><span id="dlMsg" role="status"></span></div>
     <div class="more"><h3>Kalkulator lain di kategori ini</h3><div class="chips" id="vMore"></div></div>
@@ -441,6 +444,7 @@ footer a{color:#f2f7ff}
   function route() {
     const h = location.hash.slice(1), t = T.find(x => x.id === h);
     document.body.classList.toggle('tool', !!t);
+    const cp = t?.id === 'nikah'; $('nmOne').hidden = cp; $('nmTwo').hidden = !cp;
     T.forEach(x => { $('tl-'+x.id).hidden = x !== t; });
     if (t) {
       $('vCat').textContent = CAT[t.cat][0]; $('vName').textContent = t.n; $('vDesc').textContent = t.d;
@@ -474,8 +478,13 @@ footer a{color:#f2f7ff}
     const now = new Date(), tgl = now.toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' });
     doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(219,232,255); doc.text('Hasil kalkulator keuangan', W - X, 44, { align:'right' }); doc.text(lat(tgl), W - X, 60, { align:'right' });
     y = 134; para(t.n, 22, [10,26,51], 'bold', 2); para(CAT[t.cat][0] + ' - ' + t.d, 11, [74,90,114], 'normal', 6);
-    const who = $('nmCalc').value.trim();
-    if (who) { doc.setFillColor(227,239,255); doc.roundedRect(X, y-4, CW, 36, 8, 8, 'F'); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,90,114); doc.text('Disiapkan untuk', X+14, y+17); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(13,71,179); doc.text(lat(who).slice(0,60), X+110, y+18); y += 46; }
+    const cpl = t.id === 'nikah', pria = $('nmPria').value.trim(), wanita = $('nmWanita').value.trim();
+    const who = cpl ? [pria, wanita].filter(Boolean).join(' & ') : $('nmCalc').value.trim();
+    if (cpl && who) {
+      doc.setFillColor(227,239,255); doc.roundedRect(X, y-4, CW, 62, 8, 8, 'F'); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,90,114);
+      doc.text('Calon pengantin pria', X+14, y+17); doc.text('Calon pengantin wanita', X+14, y+41);
+      doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(13,71,179); doc.text(lat(pria || '-').slice(0,50), X+150, y+18); doc.text(lat(wanita || '-').slice(0,50), X+150, y+42); y += 72;
+    } else if (who) { doc.setFillColor(227,239,255); doc.roundedRect(X, y-4, CW, 36, 8, 8, 'F'); doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(74,90,114); doc.text('Disiapkan untuk', X+14, y+17); doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(13,71,179); doc.text(lat(who).slice(0,60), X+110, y+18); y += 46; }
     head('Data yang kamu isi');
     if (t.quiz) Q.forEach(([q,o],i) => { const c = document.querySelector(`input[name=q${i}]:checked`); pair(`${i+1}. ${q}`, c ? o[c.value-1] : '-'); });
     else t.f.forEach(x => x.hd ? head(x.hd) : pair(x.l, fmtIn(x, $(x.id))));
@@ -501,7 +510,8 @@ footer a{color:#f2f7ff}
   let cur = null;
   $('dlBtn').addEventListener('click', async () => {
     const t = T.find(x => x.id === location.hash.slice(1)), msg = $('dlMsg'), btn = $('dlBtn'); if (!t) return;
-    if (!$('nmCalc').value.trim()) { msg.textContent = 'Isi namamu dulu agar tercantum di PDF.'; $('nmCalc').focus(); return; }
+    if (t.id === 'nikah') { const e = ['nmPria','nmWanita'].find(i => !$(i).value.trim()); if (e) { msg.textContent = 'Isi nama calon pengantin pria dan wanita dulu agar tercantum di PDF.'; $(e).focus(); return; } }
+    else if (!$('nmCalc').value.trim()) { msg.textContent = 'Isi namamu dulu agar tercantum di PDF.'; $('nmCalc').focus(); return; }
     if (t.quiz && document.querySelectorAll('.q input:checked').length < Q.length) { msg.textContent = 'Jawab semua pertanyaan dulu sebelum mengunduh PDF.'; return; }
     if (!window.jspdf) { msg.textContent = 'Pembuat PDF belum termuat. Periksa koneksi lalu coba lagi.'; return; }
     btn.disabled = true; msg.textContent = 'Menyiapkan PDF...';
