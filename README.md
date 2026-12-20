@@ -14,7 +14,7 @@ Isi folder:
   cofounder5.jpg      Foto M. Zidane Saputra Zus
   icon.png            Ikon tab browser (favicon)
   og.png              Gambar pratinjau saat link dibagikan
-  iklan-ikisi.jpg     Gambar pop-up iklan iKISI (muncul 45 detik)
+  iklan-ikisi.jpg     Gambar pop-up iklan iKISI (muncul 20 detik)
 
 Cara deploy ke Vercel (paling mudah, tanpa Git):
   1. Masuk / daftar gratis di vercel.com.

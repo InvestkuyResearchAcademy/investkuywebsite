@@ -784,7 +784,7 @@ footer .copy,.copy{margin-top:32px;padding-top:18px;border-top:1px solid #1f3d75
   pd3.addEventListener('click', e => { if (e.target === pd3) close3(); });
   let seen3 = false; try { seen3 = sessionStorage.getItem('ikPromo3') === '1'; } catch (e) {}
   const show3 = () => { if (!pd3.showModal || pd3.open) return; if (document.querySelector('dialog[open]')) { setTimeout(show3, 5000); return; } pd3.showModal(); try { sessionStorage.setItem('ikPromo3','1'); } catch (e) {} };
-  if (!seen3) setTimeout(show3, 45000);
+  if (!seen3) setTimeout(show3, 20000);
 
   const CG = [
     ['Sertifikasi profesi pasar modal','Persiapan ujian lisensi untuk berkarier di perusahaan efek dan manajer investasi yang diawasi OJK.',[
