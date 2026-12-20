@@ -7,7 +7,6 @@ Isi folder:
   vercel.json         Pengaturan Vercel (alamat rapi tanpa .html, cache gambar)
   logo.png            Logo InvestKuy
   founder.jpg         Foto Founder (Ardho Zuhri Falah)
-  sambutan.jpg        Foto di bagian Sambutan Founder
   cofounder1.jpg      Foto Ahmad Faris Mu'tashim
   cofounder2.jpg      Foto Febrian Eka Putri
   cofounder3.jpg      Foto Amanda Dwi Putri
